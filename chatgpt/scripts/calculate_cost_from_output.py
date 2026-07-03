@@ -7,6 +7,12 @@ import tiktoken
 
 MODEL_COSTS = {
     "gpt-3.5-turbo": 0.000002,  # $0.002 / 1K tokens
+    "gpt-5": 0.00001,  # $10.00 / 1M tokens, deprecated by OpenAI, shuts down 2026-12-11
+    "gpt-5-mini": 0.000002,  # $2.00 / 1M tokens, deprecated, shuts down 2026-12-11
+    "gpt-5-nano": 0.0000004,  # $0.40 / 1M tokens, deprecated, shuts down 2026-12-11
+    "gpt-5.4": 0.000015,  # $15.00 / 1M tokens
+    "gpt-5.4-mini": 0.0000045,  # $4.50 / 1M tokens
+    "gpt-5.4-nano": 0.00000125,  # $1.25 / 1M tokens
 }
 
 
@@ -35,7 +41,12 @@ def main() -> None:
     with args.input.open() as f:
         data: list[dict[str, Any]] = [json.loads(line) for line in f]
 
-    encoding = tiktoken.encoding_for_model(args.model)
+    try:
+        encoding = tiktoken.encoding_for_model(args.model)
+    except KeyError:
+        # tiktoken doesn't know newer models yet; they use the same encoding as
+        # gpt-4o.
+        encoding = tiktoken.get_encoding("o200k_base")
     log_data = parse_log(data)
 
     log_tokens: list[int] = []

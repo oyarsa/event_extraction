@@ -76,6 +76,33 @@ MODEL_COSTS = {
         0.00001,
         0.00003,
     ),
+    "gpt-5": (  # in: $1.25 / 1M tokens, out: $10.00 / 1M tokens. Deprecated by
+        # OpenAI, shuts down 2026-12-11.
+        0.00000125,
+        0.00001,
+    ),
+    "gpt-5-mini": (  # in: $0.25 / 1M tokens, out: $2.00 / 1M tokens. Deprecated by
+        # OpenAI, shuts down 2026-12-11.
+        0.00000025,
+        0.000002,
+    ),
+    "gpt-5-nano": (  # in: $0.05 / 1M tokens, out: $0.40 / 1M tokens. Deprecated by
+        # OpenAI, shuts down 2026-12-11.
+        0.00000005,
+        0.0000004,
+    ),
+    "gpt-5.4": (  # in: $2.50 / 1M tokens, out: $15.00 / 1M tokens
+        0.0000025,
+        0.000015,
+    ),
+    "gpt-5.4-mini": (  # in: $0.75 / 1M tokens, out: $4.50 / 1M tokens
+        0.00000075,
+        0.0000045,
+    ),
+    "gpt-5.4-nano": (  # in: $0.20 / 1M tokens, out: $1.25 / 1M tokens
+        0.0000002,
+        0.00000125,
+    ),
 }
 
 
@@ -144,6 +171,9 @@ class GptResult:
     filtered: FilterStatus
 
 
+MAX_ATTEMPTS = 5
+
+
 def make_chat_request(
     client: openai.OpenAI, **kwargs: Any
 ) -> tuple[ChatCompletion, FilterStatus]:
@@ -168,15 +198,29 @@ def make_chat_request(
 
                 attempts += 1
 
-                if isinstance(e, openai.APIStatusError) and e.status_code == 429:
+                is_rate_limit = (
+                    isinstance(e, openai.APIStatusError) and e.status_code == 429
+                )
+                # Invalid-request errors (bad params, etc.) will fail identically
+                # on every retry, so don't waste attempts on them.
+                is_client_error = (
+                    isinstance(e, openai.APIStatusError)
+                    and 400 <= e.status_code < 500
+                    and not is_rate_limit
+                )
+                if is_client_error or attempts >= MAX_ATTEMPTS:
+                    raise
+
+                if is_rate_limit:
                     logger.info(
                         f"Rate limit exceeded. Waiting 10 seconds."
-                        f" Attempts: {attempts + 1}"
+                        f" Attempts: {attempts}/{MAX_ATTEMPTS}"
                     )
                     time.sleep(10)
                 else:
                     message = e.message if isinstance(e, openai.APIError) else str(e)
-                    logger.info(f'Error: "{message}" / Attempt {attempts + 1}')
+                    logger.info(f'Error: "{message}" / Attempt {attempts}/{MAX_ATTEMPTS}')
+                    time.sleep(2**attempts)
             else:
                 return response, FilterStatus.UNFILTERED
 
@@ -220,16 +264,19 @@ def run_gpt(
         messages.append({"role": "user", "content": chain_prompt})
     messages.append({"role": "user", "content": message})
 
+    # gpt-5 (reasoning) models reject an explicit temperature and only support
+    # their default (1), so it must be omitted rather than set to a fixed value.
+    temperature_kwargs = {} if model.startswith("gpt-5") else {"temperature": temperature}
     response, filtered = make_chat_request(
         client,
         model=model,
         messages=messages,
-        temperature=temperature,
         top_p=None if temperature == 0 else 1,
         frequency_penalty=0,
         presence_penalty=0,
         seed=0,
         n=num_samples,
+        **temperature_kwargs,
     )
     results = [c.message.content or "<empty>" for c in response.choices]
     cost = calculate_cost(model, response)

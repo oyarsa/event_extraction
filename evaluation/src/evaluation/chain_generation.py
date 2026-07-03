@@ -41,15 +41,18 @@ def run_gpt(
         {"role": "user", "content": user_prompt},
     ]
 
+    # gpt-5 (reasoning) models reject an explicit temperature and only support
+    # their default (1), so it must be omitted rather than set to a fixed value.
+    temperature_kwargs = {} if model.startswith("gpt-5") else {"temperature": 0}
     response, filtered = make_chat_request(
         client,
         model=model,
         messages=messages,
-        temperature=0,
         top_p=1,
         frequency_penalty=0,
         presence_penalty=0,
         seed=0,
+        **temperature_kwargs,
     )
     result = response.choices[0].message.content or "<empty>"
     if result == "<empty>":

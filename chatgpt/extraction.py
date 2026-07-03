@@ -110,6 +110,15 @@ SYSTEM_PROMPTS = [
 ]
 
 
+def reasoning_effort_kwargs(model: str) -> dict[str, str]:
+    "Lowest reasoning_effort for gpt-5-family models; the name differs by snapshot."
+    if model.startswith("gpt-5.4"):
+        return {"reasoning_effort": "none"}
+    if model.startswith("gpt-5"):
+        return {"reasoning_effort": "minimal"}
+    return {}
+
+
 def make_extraction_request(
     client: openai.OpenAI,
     model: str,
@@ -119,14 +128,18 @@ def make_extraction_request(
     system_prompt: str,
     appendix: Sequence[str] = (),
 ) -> ChatCompletion:
+    # gpt-5 (reasoning) models reject an explicit temperature and only support
+    # their default (1), so it must be omitted rather than set to 0.
+    temperature_kwargs = {} if model.startswith("gpt-5") else {"temperature": 0}
     return make_chat_request(
         client=client,
         model=model,
         messages=generate_extraction_messages(
             text, examples, user_prompt, system_prompt, appendix=appendix
         ),
-        temperature=0,
         seed=0,
+        **temperature_kwargs,
+        **reasoning_effort_kwargs(model),
     )
 
 
@@ -340,21 +353,26 @@ def run_extraction(
 
 def init_client(api_type: str, config: dict[str, Any]) -> openai.OpenAI:
     "Create client for OpenAI or Azure API, depending on the configuration."
-    config = config[api_type]
+    entry = config[api_type]
+
+    # A bare string entry (e.g. `"personal": "sk-..."`) is a plain OpenAI API key.
+    if isinstance(entry, str):
+        print("Using OpenAI API")
+        return openai.OpenAI(api_key=entry)
 
     if api_type.startswith("azure"):
         print("Using Azure OpenAI API")
         return openai.AzureOpenAI(
-            api_key=config["key"],
-            api_version=config["api_version"],
-            azure_endpoint=config["endpoint"],
-            azure_deployment=config["deployment"],
+            api_key=entry["key"],
+            api_version=entry["api_version"],
+            azure_endpoint=entry["endpoint"],
+            azure_deployment=entry["deployment"],
         )
     elif api_type.startswith("openai"):
         print("Using OpenAI API")
-        return openai.OpenAI(api_key=config["key"])
+        return openai.OpenAI(api_key=entry["key"])
     else:
-        raise ValueError(f"Unknown API type: {config['api_type']}")
+        raise ValueError(f"Unknown API type: {api_type}")
 
 
 def list_prompts() -> None:

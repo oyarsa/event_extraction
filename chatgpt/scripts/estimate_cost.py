@@ -24,7 +24,12 @@ def main() -> None:
         )
         data.extend(split_data)
 
-    encoding = tiktoken.encoding_for_model(args.model)
+    try:
+        encoding = tiktoken.encoding_for_model(args.model)
+    except KeyError:
+        # tiktoken doesn't know newer models yet; they use the same encoding as
+        # gpt-4o.
+        encoding = tiktoken.get_encoding("o200k_base")
 
     data_tokens = sum(len(encoding.encode(d["info"])) for d in data)
     prompt_tokens = len(encoding.encode(args.prompt)) * len(data)

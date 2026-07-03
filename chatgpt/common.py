@@ -48,6 +48,7 @@ def make_msg(role: str, content: str) -> dict[str, str]:
 
 
 CALLS_PER_MINUTE = 3500  # full plan
+MAX_ATTEMPTS = 5
 
 
 def make_chat_request(client: openai.OpenAI, **kwargs: Any) -> ChatCompletion:
@@ -60,13 +61,31 @@ def make_chat_request(client: openai.OpenAI, **kwargs: Any) -> ChatCompletion:
             try:
                 response = client.chat.completions.create(**kwargs)
             except Exception as e:
-                ts = datetime.now().isoformat()
-                print(f'{ts} | Connection error - "{e}" | Attempt {attempts + 1}')
                 attempts += 1
+                ts = datetime.now().isoformat()
+                print(
+                    f'{ts} | Connection error - "{e}"'
+                    f" | Attempt {attempts}/{MAX_ATTEMPTS}"
+                )
 
-                if isinstance(e, openai.APIStatusError) and e.status_code == 429:
+                is_rate_limit = (
+                    isinstance(e, openai.APIStatusError) and e.status_code == 429
+                )
+                # Invalid-request errors (bad params, etc.) will fail identically
+                # on every retry, so don't waste attempts on them.
+                is_client_error = (
+                    isinstance(e, openai.APIStatusError)
+                    and 400 <= e.status_code < 500
+                    and not is_rate_limit
+                )
+                if is_client_error or attempts >= MAX_ATTEMPTS:
+                    raise
+
+                if is_rate_limit:
                     print("Rate limit exceeded. Waiting 10 seconds.")
                     time.sleep(10)
+                else:
+                    time.sleep(2**attempts)
             else:
                 logger.log_exchange(kwargs, response.model_dump())
                 return response
@@ -80,7 +99,8 @@ def get_result(response: ChatCompletion) -> str:
     return response.choices[0].message.content or "<empty>"
 
 
-# Costs as of 2023-11-13 from https://openai.com/pricing
+# Costs as of 2023-11-13 from https://openai.com/pricing, except gpt-5 entries
+# (added 2026-07-03, from https://developers.openai.com/api/docs/pricing)
 # model: input cost, output cost
 MODEL_COSTS = {
     "gpt-3.5-turbo-0613": (  # in: $0.001 / 1K tokens, out: $0.002 / 1K tokens
@@ -98,6 +118,33 @@ MODEL_COSTS = {
     "gpt-4-0125-preview": (  # in: $0.03 / 1K tokens, out: $0.06 / 1K tokens
         0.00003,
         0.00006,
+    ),
+    "gpt-5": (  # in: $1.25 / 1M tokens, out: $10.00 / 1M tokens. Deprecated by
+        # OpenAI, shuts down 2026-12-11.
+        0.00000125,
+        0.00001,
+    ),
+    "gpt-5-mini": (  # in: $0.25 / 1M tokens, out: $2.00 / 1M tokens. Deprecated by
+        # OpenAI, shuts down 2026-12-11.
+        0.00000025,
+        0.000002,
+    ),
+    "gpt-5-nano": (  # in: $0.05 / 1M tokens, out: $0.40 / 1M tokens. Deprecated by
+        # OpenAI, shuts down 2026-12-11.
+        0.00000005,
+        0.0000004,
+    ),
+    "gpt-5.4": (  # in: $2.50 / 1M tokens, out: $15.00 / 1M tokens
+        0.0000025,
+        0.000015,
+    ),
+    "gpt-5.4-mini": (  # in: $0.75 / 1M tokens, out: $4.50 / 1M tokens
+        0.00000075,
+        0.0000045,
+    ),
+    "gpt-5.4-nano": (  # in: $0.20 / 1M tokens, out: $1.25 / 1M tokens
+        0.0000002,
+        0.00000125,
     ),
 }
 

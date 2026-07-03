@@ -42,7 +42,7 @@ def main(
     if mode not in ["lines", "tags"]:
         raise ValueError(f"Invalid mode {mode}")
 
-    available_models = ["gpt-3.5-turbo", "gpt-4"]
+    available_models = ["gpt-3.5-turbo", "gpt-4", "gpt-5"]
     if not any(model.startswith(x) for x in available_models):
         raise ValueError(
             f"Invalid model {model}. Options: {', '.join(available_models)} and derived."
@@ -50,15 +50,15 @@ def main(
 
     input_file, examples_file = map(Path, files[env])
 
-    is_gpt4 = model.startswith("gpt-4")
-    if is_gpt4:
+    # gpt-3.5 needs few-shot examples to get the output format right; gpt-4 and
+    # gpt-5 don't.
+    is_gpt35 = model.startswith("gpt-3.5")
+    if not is_gpt35:
         system_prompt = 1
         if mode == "lines":
             user_prompt = 1
         elif mode == "tags":
             user_prompt = 2
-    elif not model.startswith("gpt-3.5"):
-        raise ValueError(f"Invalid model {model}")
 
     input_file = data or Path("data") / "extraction" / mode / input_file
 
@@ -95,7 +95,7 @@ def main(
         "--sys-prompt",
         system_prompt,
     ]
-    if not is_gpt4:
+    if is_gpt35:
         args += ["--examples", Path("data") / "extraction" / mode / examples_file]
 
     cmd = [str(x) for x in args]
