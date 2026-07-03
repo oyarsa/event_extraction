@@ -1,0 +1,16 @@
+{
+  "key_file": "/Users/italo/.config/event_extraction/keys.json",
+  "key_name": "personal",
+  "model": "gpt-5.4-mini",
+  "print_logs": false,
+  "log_file": "output/main-results/fincausal/gpt-5.4-mini/log.jsonl",
+  "input": "data/extraction/fincausal/lines/dev.json",
+  "output": "output/main-results/fincausal/gpt-5.4-mini/output.json",
+  "metrics_path": "output/main-results/fincausal/gpt-5.4-mini/metrics.json",
+  "args_path": "output/main-results/fincausal/gpt-5.4-mini/args.json",
+  "prompt": 5,
+  "sys_prompt": 3,
+  "examples": "data/extraction/fincausal/lines/examples.json",
+  "mode": "lines_no_relation",
+  "list_prompts": false
+}

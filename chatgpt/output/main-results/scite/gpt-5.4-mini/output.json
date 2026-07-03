@@ -1,0 +1,1148 @@
+[
+  {
+    "id": "60256368",
+    "text": "Cutler ended up with a bleeding stomach ulcer caused by the stress and hard work supervising their tours twenty-four hours a day.",
+    "pred": "Cause: the stress and hard work supervising their tours twenty-four hours a day\nEffect: a bleeding stomach ulcer",
+    "answer": "Cause: the stress\nEffect: a bleeding stomach ulcer"
+  },
+  {
+    "id": "261141e1",
+    "text": "Paralysis or convulsions are caused by hormone deficiencies and imbalances.",
+    "pred": "Cause: hormone deficiencies and imbalances\nEffect: Paralysis or convulsions",
+    "answer": "Cause: hormone deficiencies and imbalances\nEffect: Paralysis"
+  },
+  {
+    "id": "6474b2a5",
+    "text": "In economic terms, the ecological catastrophe caused by the Prestige oil spill is comparable with that caused by the Exxon Valdez.",
+    "pred": "Cause: the Prestige oil spill\nEffect: the ecological catastrophe",
+    "answer": "Cause: the Prestige oil spill\nEffect: the ecological catastrophe"
+  },
+  {
+    "id": "6dd2f261",
+    "text": "Use outdoor where sunlight and glare cause eye strain and fatigue.",
+    "pred": "Cause: sunlight and glare\nEffect: eye strain and fatigue",
+    "answer": "Cause: sunlight\nEffect: eye strain and fatigue"
+  },
+  {
+    "id": "e6fe1871",
+    "text": "The pressure was caused by the rapid power acceleration at the start.",
+    "pred": "Cause: the rapid power acceleration at the start\nEffect: The pressure",
+    "answer": "Cause: the rapid power acceleration\nEffect: The pressure"
+  },
+  {
+    "id": "5a6bfdb9",
+    "text": "The damage caused by a bullet depends on the amount of energy which it transfers to the tissues.",
+    "pred": "Cause: a bullet\nEffect: The damage",
+    "answer": "Cause: a bullet\nEffect: The damage"
+  },
+  {
+    "id": "c1d20b7c",
+    "text": "Every child and young person seen at Starship with intoxication from alcohol or illicit drug use had a social work assessment before leaving the hospital.",
+    "pred": "Cause: intoxication from alcohol or illicit drug use\nEffect: social work assessment",
+    "answer": "Cause: alcohol or illicit drug use\nEffect: intoxication"
+  },
+  {
+    "id": "c24ef98e",
+    "text": "Priority must be given to efforts to combat insecurity and thus poverty, major cause of violence most often experienced by poorest.",
+    "pred": "Cause: insecurity and thus poverty\nEffect: violence",
+    "answer": "Cause: poverty\nEffect: violence"
+  },
+  {
+    "id": "ec81338a",
+    "text": "The warmth was radiating from the fireplace to all corners of the room.",
+    "pred": "Cause: The warmth\nEffect: all corners of the room",
+    "answer": "Cause: the fireplace\nEffect: The warmth"
+  },
+  {
+    "id": "4c926f23",
+    "text": "Liver plays key role in how steroids cause diabetes and hypertension.",
+    "pred": "Cause: steroids\nEffect: diabetes and hypertension",
+    "answer": "Cause: steroids\nEffect: diabetes"
+  },
+  {
+    "id": "2b4e077b",
+    "text": "Conflict had caused the collapse of the Somali Republic.",
+    "pred": "Cause: Conflict\nEffect: the collapse of the Somali Republic",
+    "answer": "Cause: Conflict\nEffect: the collapse"
+  },
+  {
+    "id": "487aa149",
+    "text": "Cervical cancer is caused by infection with the human papillomavirus  and is one of the most common cancers in women in developing countries.",
+    "pred": "Cause: infection with the human papillomavirus\nEffect: Cervical cancer",
+    "answer": "Cause: infection\nEffect: Cervical cancer"
+  },
+  {
+    "id": "d5bbb929",
+    "text": "The debris caused a crash on the Schuylkill, and it has been closed for hours because of the mishap.",
+    "pred": "Cause: The debris\nEffect: a crash on the Schuylkill",
+    "answer": "Cause: The debris\nEffect: a crash"
+  },
+  {
+    "id": "ce1c50c4",
+    "text": "Glaucoma is one of the leading causes for blindness and currently about 90 million patients worldwide are affected by the disease.",
+    "pred": "Cause: Glaucoma\nEffect: blindness",
+    "answer": "Cause: Glaucoma\nEffect: blindness"
+  },
+  {
+    "id": "3b6bf8a2",
+    "text": "The vascular dilatation was caused by the sympathetic and the course of vaso-motor nerves.",
+    "pred": "Cause: the sympathetic and the course of vaso-motor nerves\nEffect: The vascular dilatation",
+    "answer": "Cause: the sympathetic\nEffect: The vascular dilatation"
+  },
+  {
+    "id": "cee9ff7a",
+    "text": "Before he leaves Ephesus, however, a riot breaks out, instigated by the silversmiths who manufacture idols of the goddess Artemis; they are afraid that Paul's evangelistic success will ruin their business.",
+    "pred": "Cause: Paul's evangelistic success\nEffect: ruin their business",
+    "answer": "Cause: the silversmiths\nEffect: a riot"
+  },
+  {
+    "id": "0d39cd90",
+    "text": "Colds and flu cause inflammation of the mucous membranes of the nose, throat and mouth.",
+    "pred": "Cause: Colds and flu\nEffect: inflammation of the mucous membranes of the nose, throat and mouth",
+    "answer": "Cause: Colds\nEffect: inflammation"
+  },
+  {
+    "id": "bc769f27",
+    "text": "Sudden death from inhalation of petroleum distillates is well recognised in misuses of volatile substances.",
+    "pred": "Cause: inhalation of petroleum distillates\nEffect: Sudden death",
+    "answer": "Cause: inhalation\nEffect: Sudden death"
+  },
+  {
+    "id": "6c23debc",
+    "text": "A cancer survivor writes about the relatively rare occurrence of calcification of the breast after radiation therapy.",
+    "pred": "Cause: radiation therapy\nEffect: calcification of the breast",
+    "answer": "Cause: radiation therapy\nEffect: calcification"
+  },
+  {
+    "id": "18b7e7cc",
+    "text": "Our country is resolving the war and poverty caused by the previous administration.",
+    "pred": "Cause: the previous administration\nEffect: war and poverty",
+    "answer": "Cause: the previous administration\nEffect: the war"
+  },
+  {
+    "id": "766f31ca",
+    "text": "The elderly found it hard to cope with the high heat-humidity, which often causes nausea and dizziness from exhaustion and dehydration.",
+    "pred": "Cause: the high heat-humidity\nEffect: nausea and dizziness",
+    "answer": "Cause: exhaustion\nEffect: nausea"
+  },
+  {
+    "id": "378843e0",
+    "text": "Over 90% of the cases of ringworm of the scalp are caused by Trichophyton tonsurans, a fungus that infects the hairs and causes them to break.",
+    "pred": "Cause: Trichophyton tonsurans\nEffect: ringworm of the scalp",
+    "answer": "Cause: Trichophyton tonsurans\nEffect: ringworm"
+  },
+  {
+    "id": "0efdcf74",
+    "text": "With the pollution caused by the buring of coal, the light-colored tree trunks became darker due to soot.",
+    "pred": "Cause: the buring of coal\nEffect: the light-colored tree trunks became darker due to soot",
+    "answer": "Cause: the buring\nEffect: the pollution"
+  },
+  {
+    "id": "5b023949",
+    "text": "If a participant complaint is the source of an investigative lead, interim contact with the participant should be made by the investigator.",
+    "pred": "Cause: a participant complaint\nEffect: an investigative lead",
+    "answer": "Cause: a participant complaint\nEffect: an investigative lead"
+  },
+  {
+    "id": "69b018d3",
+    "text": "The transmitter generates the electromagnetic wave, some of which will be incident on the receiver.",
+    "pred": "Cause: The transmitter\nEffect: the electromagnetic wave",
+    "answer": "Cause: The transmitter\nEffect: the electromagnetic wave"
+  },
+  {
+    "id": "979c2339",
+    "text": "Inhibition through synaptic depression is unlike the previous forms of inhibition in that it turns on more slowly and thus acts as delayed negative feedback.",
+    "pred": "Cause: it turns on more slowly\nEffect: acts as delayed negative feedback",
+    "answer": "Cause: synaptic depression\nEffect: Inhibition"
+  },
+  {
+    "id": "c2c91f93",
+    "text": "The drone strike that resulted in the death of Pakistan's most wanted terrorist is believed to be a result of deliberately planted false intelligence, sources in South Waziristan have confirmed.",
+    "pred": "Cause: deliberately planted false intelligence\nEffect: the drone strike that resulted in the death of Pakistan's most wanted terrorist",
+    "answer": "Cause: The drone strike\nEffect: the death"
+  },
+  {
+    "id": "aed6d291",
+    "text": "Also, in the midst of the confusion caused by the coup, the issuing of militant posters was a way for artists and organizations to declare their active engagement against the rebellion.",
+    "pred": "Cause: the coup\nEffect: the confusion",
+    "answer": "Cause: the coup\nEffect: the confusion"
+  },
+  {
+    "id": "7cfe1b2a",
+    "text": "Fog, rain, darkness, and or blowing snow lead to disorientation.",
+    "pred": "Cause: Fog, rain, darkness, and or blowing snow\nEffect: disorientation",
+    "answer": "Cause: Fog\nEffect: disorientation"
+  },
+  {
+    "id": "fb8e1059",
+    "text": "Cold sores or fever blisters are caused by the herpes simplex virus and are usually relatively easy to identify.",
+    "pred": "Cause: the herpes simplex virus\nEffect: Cold sores or fever blisters",
+    "answer": "Cause: the herpes simplex virus\nEffect: Cold sores"
+  },
+  {
+    "id": "6e138ded",
+    "text": "An alert victim with a broken neck or severely torn ligament has enough discomfort from the injury and muscle spasm to force him to hold his neck still.",
+    "pred": "Cause: a broken neck or severely torn ligament\nEffect: discomfort",
+    "answer": "Cause: the injury\nEffect: enough discomfort"
+  },
+  {
+    "id": "b96b66ef",
+    "text": "I have always drawn satisfaction from exertion, straining my muscles to their limits.",
+    "pred": "Cause: exertion\nEffect: satisfaction",
+    "answer": "Cause: exertion\nEffect: satisfaction"
+  },
+  {
+    "id": "8402629b",
+    "text": "He created and advocated \"flower power,\"a strategy in which antiwar demonstrators promoted positive values like peace and love to dramatize their opposition to the destruction and death caused by the war in Vietnam.",
+    "pred": "Cause: the war in Vietnam\nEffect: destruction and death",
+    "answer": "Cause: the war\nEffect: the destruction"
+  },
+  {
+    "id": "ac2e3fc5",
+    "text": "Givers gain moral strength and happiness from giving.",
+    "pred": "Cause: giving\nEffect: moral strength and happiness",
+    "answer": "Cause: giving\nEffect: moral strength"
+  },
+  {
+    "id": "2f541e0a",
+    "text": "Four of the entrapments resulted in suffocation: a 7-month-old in Gouverneur, N.Y.; a 7-month-old in New Iberia, La.; a 6-month-old in Summersville, W.Va.; and a 9-month-old in Bronx, N.Y.",
+    "pred": "Cause: entrapments\nEffect: suffocation",
+    "answer": "Cause: the entrapments\nEffect: suffocation"
+  },
+  {
+    "id": "f0660365",
+    "text": "I too, get a headache from wine, and was always told that it was the sulfites.",
+    "pred": "Cause: wine\nEffect: a headache",
+    "answer": "Cause: wine\nEffect: a headache"
+  },
+  {
+    "id": "42a22b12",
+    "text": "Overall, the fire after the earthquake burned out 7456 houses in over 530 localities.",
+    "pred": "Cause: the fire after the earthquake\nEffect: burned out 7456 houses",
+    "answer": "Cause: the earthquake\nEffect: the fire"
+  },
+  {
+    "id": "9c2e97a2",
+    "text": "Most deaths from the accident were caused by radiation poisoning.",
+    "pred": "Cause: radiation poisoning\nEffect: deaths",
+    "answer": "Cause: the accident\nEffect: Most deaths"
+  },
+  {
+    "id": "f6a72a28",
+    "text": "The widespread opinion that protein and phosphorus cause calcium loss is examined.",
+    "pred": "Cause: protein and phosphorus\nEffect: calcium loss",
+    "answer": "Cause: protein\nEffect: calcium loss"
+  },
+  {
+    "id": "7b4cf1ea",
+    "text": "The drugs he sold had caused the overdose death of Matthew Lessard, 19, of Lowell.",
+    "pred": "Cause: The drugs he sold\nEffect: the overdose death of Matthew Lessard, 19, of Lowell",
+    "answer": "Cause: The drugs\nEffect: the overdose death"
+  },
+  {
+    "id": "4584a36e",
+    "text": "Individual donors make a significant difference in addressing the suffering caused by the economic crisis.",
+    "pred": "Cause: the economic crisis\nEffect: suffering",
+    "answer": "Cause: the economic crisis\nEffect: the suffering"
+  },
+  {
+    "id": "c901ac7e",
+    "text": "Chest pain from indigestion feels like an intense burning and is usually accompanied by regurgitation and gas.",
+    "pred": "Cause: indigestion\nEffect: Chest pain",
+    "answer": "Cause: indigestion\nEffect: Chest pain"
+  },
+  {
+    "id": "cafee734",
+    "text": "Each year, many infants and toddlers die due to suffocation from breathing small objects into their breathing passages and lungs.",
+    "pred": "Cause: breathing small objects into their breathing passages and lungs\nEffect: die",
+    "answer": "Cause: suffocation\nEffect: die"
+  },
+  {
+    "id": "05220372",
+    "text": "Gross revenues from the selling of crude oil in 2003 reached US$11.508 billion or some 112.85 percent of the amount targeted in the 2003 state budget.",
+    "pred": "Cause: the selling of crude oil\nEffect: Gross revenues",
+    "answer": "Cause: the selling\nEffect: Gross revenues"
+  },
+  {
+    "id": "33beee43",
+    "text": "Pneumococcal meningitis is caused by pneumococcus bacteria, which also cause several diseases of the respiratory system, including pneumonia.",
+    "pred": "Cause: pneumococcus bacteria\nEffect: Pneumococcal meningitis",
+    "answer": "Cause: pneumococcus bacteria\nEffect: Pneumococcal meningitis"
+  },
+  {
+    "id": "7fdd3d77",
+    "text": "Eye discomfort from this staring effect is exacerbated by low humidity.",
+    "pred": "Cause: low humidity\nEffect: Eye discomfort",
+    "answer": "Cause: this staring effect\nEffect: Eye discomfort"
+  },
+  {
+    "id": "8882349b",
+    "text": "The announcement of the game caused a stir on the web yesterday, with the Weekly Standard launching a protest campaign encouraging readers to e-mail Microsoft and T-Enterprise, the out-of-its-depth company that had hired actual Gitmo detainee Moazzam Begg as a consultant on the game.",
+    "pred": "Cause: The announcement of the game\nEffect: caused a stir on the web yesterday",
+    "answer": "Cause: The announcement\nEffect: a stir"
+  },
+  {
+    "id": "54b7633a",
+    "text": "Zinc is essential for growth and cell division.",
+    "pred": "Cause: Zinc\nEffect: growth and cell division",
+    "answer": "Cause: Zinc\nEffect: growth"
+  },
+  {
+    "id": "c5a2fed7",
+    "text": "The steam caused a backpressure on the VTD, resulting in the rupture disc opening.",
+    "pred": "Cause: The steam\nEffect: a backpressure on the VTD",
+    "answer": "Cause: The steam\nEffect: a backpressure"
+  },
+  {
+    "id": "0b5c6513",
+    "text": "Earthquakes are caused by the discharge of accumulated along geologic faults.",
+    "pred": "Cause: the discharge of accumulated along geologic faults\nEffect: Earthquakes",
+    "answer": "Cause: the discharge\nEffect: Earthquakes"
+  },
+  {
+    "id": "0413f332",
+    "text": "Muscle fatigue is the number one cause of arm muscle pain.",
+    "pred": "Cause: Muscle fatigue\nEffect: arm muscle pain",
+    "answer": "Cause: Muscle fatigue\nEffect: arm muscle pain"
+  },
+  {
+    "id": "edfbe035",
+    "text": "Menopause and PMS cause stress and anxiety even without imbalanced hormones.",
+    "pred": "Cause: Menopause and PMS\nEffect: stress and anxiety",
+    "answer": "Cause: Menopause\nEffect: stress"
+  },
+  {
+    "id": "3b34aeb7",
+    "text": "The presentation generated debate and there was general discussion on how journalists can better equip themselves to handle the challenges.",
+    "pred": "Cause: The presentation\nEffect: generated debate",
+    "answer": "Cause: The presentation\nEffect: debate"
+  },
+  {
+    "id": "644beed2",
+    "text": "Germs are microscopic organisms that cause sickness or disease.",
+    "pred": "Cause: Germs\nEffect: sickness or disease",
+    "answer": "Cause: Germs\nEffect: sickness"
+  },
+  {
+    "id": "a8c36c56",
+    "text": "Method according to claim 1, characterized in that the time duration of the quality reduction is limited at least to the duration of the interference triggered by the switching process.",
+    "pred": "Cause: the interference triggered by the switching process\nEffect: the time duration of the quality reduction is limited at least to the duration of the interference",
+    "answer": "Cause: the switching process\nEffect: the interference"
+  },
+  {
+    "id": "a751d5b9",
+    "text": "Constipation is the most common cause of abdominal pain in the pediatric population.",
+    "pred": "Cause: Constipation\nEffect: abdominal pain",
+    "answer": "Cause: Constipation\nEffect: abdominal pain"
+  },
+  {
+    "id": "b82a67b8",
+    "text": "When the force was generated via the joystick, the reproduced force matched the original force much more accurately.",
+    "pred": "Cause: the force was generated via the joystick\nEffect: the reproduced force matched the original force much more accurately",
+    "answer": "Cause: the joystick\nEffect: the force"
+  },
+  {
+    "id": "f1bc00c7",
+    "text": "There were setbacks and technical problems that ensued from the location design, flooding, and moisture that plagued the winery and bumped up the investment cost beyond the initial budgetary estimates.",
+    "pred": "Cause: flooding, and moisture\nEffect: setbacks and technical problems",
+    "answer": "Cause: the location design\nEffect: setbacks"
+  },
+  {
+    "id": "933cc122",
+    "text": "The poet Essex Hemphill conquered sorrow after the loss of a friend by taking up the cause of that friend.",
+    "pred": "Cause: the loss of a friend\nEffect: sorrow",
+    "answer": "Cause: the loss\nEffect: sorrow"
+  },
+  {
+    "id": "682e1e0c",
+    "text": "An oil spill caused by a collision between a ship and a barge closed the ship channel servicing the nation's second largest port.",
+    "pred": "Cause: a collision between a ship and a barge\nEffect: An oil spill",
+    "answer": "Cause: a collision\nEffect: An oil spill"
+  },
+  {
+    "id": "b9fb1c82",
+    "text": "The changes now seen in the endometrium are caused by a hormone called progesterone.",
+    "pred": "Cause: a hormone called progesterone\nEffect: The changes now seen in the endometrium",
+    "answer": "Cause: a hormone\nEffect: The changes"
+  },
+  {
+    "id": "494d6d0a",
+    "text": "The incident was caused by the entry of high pressure gas from a deep formation that got confined in the porthole of the well.",
+    "pred": "Cause: the entry of high pressure gas from a deep formation\nEffect: The incident",
+    "answer": "Cause: the entry\nEffect: The incident"
+  },
+  {
+    "id": "7c6e6af9",
+    "text": "The swelling of the vocal fold mucosa is caused by smoking.",
+    "pred": "Cause: smoking\nEffect: The swelling of the vocal fold mucosa",
+    "answer": "Cause: smoking\nEffect: The swelling"
+  },
+  {
+    "id": "b72baef9",
+    "text": "The cysts are caused by chronic inflammation of the perichondrium with production of serous fluid between the perichondrium and cartilage.",
+    "pred": "Cause: chronic inflammation of the perichondrium\nEffect: The cysts",
+    "answer": "Cause: chronic inflammation\nEffect: The cysts"
+  },
+  {
+    "id": "e79991ca",
+    "text": "She mentioned the scandal caused by a BBC documentary on the treatment of children in a special-needs home and asked how the state had responded to these.",
+    "pred": "Cause: a BBC documentary\nEffect: the scandal",
+    "answer": "Cause: a BBC documentary\nEffect: the scandal"
+  },
+  {
+    "id": "a605d78a",
+    "text": "The cow makes a sound called lowing, also known as mooing.",
+    "pred": "Cause: The cow\nEffect: lowing",
+    "answer": "Cause: The cow\nEffect: a sound"
+  },
+  {
+    "id": "dfa2838d",
+    "text": "The movie gives the inaccurate impression that the Apaches all surrendered.",
+    "pred": "Cause: The movie\nEffect: the inaccurate impression that the Apaches all surrendered",
+    "answer": "Cause: The movie\nEffect: the inaccurate impression"
+  },
+  {
+    "id": "9068fd90",
+    "text": "This is one of the more common causes of hair loss caused by stress and when you are losing hair because of this your hair stops growing and lies dormant.",
+    "pred": "Cause: stress\nEffect: hair loss",
+    "answer": "Cause: stress\nEffect: hair loss"
+  },
+  {
+    "id": "c744b8e1",
+    "text": "But the discomfort caused by the ointment and the duration of treatment often result in non-compliance.",
+    "pred": "Cause: the ointment\nEffect: the discomfort",
+    "answer": "Cause: the discomfort\nEffect: non-compliance"
+  },
+  {
+    "id": "745c24d5",
+    "text": "Oak root and chamomile provide a gentle astringent that helps reduce inflammation and calms skin irritation from the sun and environmental pollutants.",
+    "pred": "Cause: Oak root and chamomile\nEffect: reduce inflammation",
+    "answer": "Cause: the sun\nEffect: skin irritation"
+  },
+  {
+    "id": "e9959114",
+    "text": "When I start the engine the car makes a screaching sound.",
+    "pred": "Cause: start the engine\nEffect: the car makes a screaching sound",
+    "answer": "Cause: the car\nEffect: a screaching sound"
+  },
+  {
+    "id": "502c1be9",
+    "text": "This year's Nobel Laureates in Physiology or Medicine made the remarkable and unexpected discovery that inflammation in the stomach  as well as ulceration of the stomach or duodenum  is the result of an infection of the stomach caused by the bacterium Helicobacter pylori.",
+    "pred": "Cause: an infection of the stomach\nEffect: inflammation in the stomach as well as ulceration of the stomach or duodenum",
+    "answer": "Cause: an infection\nEffect: inflammation"
+  },
+  {
+    "id": "9fa7cd60",
+    "text": "Seniors get much joy from animals.",
+    "pred": "Cause: animals\nEffect: joy",
+    "answer": "Cause: animals\nEffect: much joy"
+  },
+  {
+    "id": "a8f47db8",
+    "text": "The largest landslide triggered by the earthquake is located approximately 32 kilometers southeast of Muzafarrabad in a tributary valley of the Jhelum River.",
+    "pred": "Cause: the earthquake\nEffect: The largest landslide",
+    "answer": "Cause: the earthquake\nEffect: The largest landslide"
+  },
+  {
+    "id": "7db178eb",
+    "text": "The transmitter emits a constant radio signal to crea.",
+    "pred": "Cause: The transmitter\nEffect: a constant radio signal",
+    "answer": "Cause: The transmitter\nEffect: a constant radio signal"
+  },
+  {
+    "id": "cea85653",
+    "text": "These are all symptoms of the muscle paralysis caused by the bacterial toxin.",
+    "pred": "Cause: the bacterial toxin\nEffect: muscle paralysis",
+    "answer": "Cause: the bacterial toxin\nEffect: the muscle paralysis"
+  },
+  {
+    "id": "c452ad89",
+    "text": "Patients with adenomyosis experience pain from this disease in the early 30's.",
+    "pred": "Cause: this disease\nEffect: pain",
+    "answer": "Cause: this disease\nEffect: adenomyosis experience pain"
+  },
+  {
+    "id": "356a0971",
+    "text": "Lymphedema is an abnormal build-up of fluid that causes swelling, most often in the arms or legs.",
+    "pred": "Cause: an abnormal build-up of fluid\nEffect: swelling",
+    "answer": "Cause: Lymphedema\nEffect: swelling"
+  },
+  {
+    "id": "5e09350d",
+    "text": "Generally it appears that most of the damage was caused by the winds and the rough seas.",
+    "pred": "Cause: the winds and the rough seas\nEffect: most of the damage",
+    "answer": "Cause: the winds\nEffect: the damage"
+  },
+  {
+    "id": "729ea70c",
+    "text": "Aware of the suffering caused by exploitation, social injustice, stealing, and oppression, I am committed to cultivate loving kindness and learn ways to work for the well-being of people, animals, plants, and minerals.",
+    "pred": "Cause: exploitation, social injustice, stealing, and oppression\nEffect: suffering",
+    "answer": "Cause: exploitation\nEffect: the suffering"
+  },
+  {
+    "id": "aee18415",
+    "text": "Oscillation of the lever caused by the swinging of the pendulum.",
+    "pred": "Cause: the swinging of the pendulum\nEffect: Oscillation of the lever",
+    "answer": "Cause: the swinging\nEffect: Oscillation"
+  },
+  {
+    "id": "b6d5c40a",
+    "text": "The malfunctions on Monday caused delays for patrons waiting to check out or renew books at the branches, and impeded access to personal accounts that allow users to renew or hold books online.",
+    "pred": "Cause: The malfunctions on Monday\nEffect: delays",
+    "answer": "Cause: The malfunctions\nEffect: delays"
+  },
+  {
+    "id": "d95b1687",
+    "text": "Stimulation of the posterior horn of the medial meniscus produced a measurable amount of CMAP latency for the semimembranosus muscle.",
+    "pred": "Cause: Stimulation of the posterior horn of the medial meniscus\nEffect: a measurable amount of CMAP latency for the semimembranosus muscle",
+    "answer": "Cause: Stimulation\nEffect: CMAP latency"
+  },
+  {
+    "id": "8c895351",
+    "text": "General information about the infection caused by the bacteria called Salmonella, when food is eaten raw or undercooked.",
+    "pred": "Cause: the bacteria called Salmonella\nEffect: the infection",
+    "answer": "Cause: the bacteria\nEffect: the infection"
+  },
+  {
+    "id": "be50dfe6",
+    "text": "The afterglow is produced by shock waves in the jets of tenuous gas that shoot from the blast at almost the speed of light.",
+    "pred": "Cause: shock waves\nEffect: The afterglow",
+    "answer": "Cause: shock waves\nEffect: The afterglow"
+  },
+  {
+    "id": "e1edd052",
+    "text": "The light in the background is from the sunrise.",
+    "pred": "Cause: the sunrise\nEffect: The light in the background",
+    "answer": "Cause: the sunrise\nEffect: The light"
+  },
+  {
+    "id": "a90d11d0",
+    "text": "The volunteers enjoy a sense of satisfaction and personal fulfillment from helping others, and recent findings suggest that this feeling may well be a major reason why many people choose to volunteer.",
+    "pred": "Cause: helping others\nEffect: a sense of satisfaction and personal fulfillment",
+    "answer": "Cause: helping others\nEffect: satisfaction"
+  },
+  {
+    "id": "ddc0e530",
+    "text": "Finally, Slone's fear of AIDS and the mental distress she suffered from this fear were caused by the needle stab.",
+    "pred": "Cause: the needle stab\nEffect: Slone's fear of AIDS and the mental distress she suffered from this fear",
+    "answer": "Cause: the needle stab\nEffect: Slone's fear"
+  },
+  {
+    "id": "3b76a399",
+    "text": "The disruption caused by the latest Christmas terrorist has added too much to the weary trip home.",
+    "pred": "Cause: the latest Christmas terrorist\nEffect: The disruption",
+    "answer": "Cause: the latest Christmas terrorist\nEffect: The disruption"
+  },
+  {
+    "id": "b129a4f5",
+    "text": "The funds raised through this appeal have a direct impact on the people affected by the severe devastations caused by the storms.",
+    "pred": "Cause: the storms\nEffect: the severe devastations",
+    "answer": "Cause: the storms\nEffect: the severe devastations"
+  },
+  {
+    "id": "3575cb7d",
+    "text": "A trend has been caused by the growing absolute numbers of young people on the planet, and by the rising unemployment rate.",
+    "pred": "Cause: the growing absolute numbers of young people on the planet\nEffect: A trend",
+    "answer": "Cause: the growing absolute numbers\nEffect: A trend"
+  },
+  {
+    "id": "a941ad1b",
+    "text": "But just think, sadness leads to fear then fear leads to anger.",
+    "pred": "Cause: sadness\nEffect: fear",
+    "answer": "Cause: sadness\nEffect: fear"
+  },
+  {
+    "id": "d96cfbe1",
+    "text": "Eighty-four percent of the complications resulted in patient deaths, while 16 percent resulted in a serious injury.",
+    "pred": "Cause: the complications\nEffect: patient deaths",
+    "answer": "Cause: the complications\nEffect: patient deaths"
+  },
+  {
+    "id": "58afb009",
+    "text": "The worst pain of all was caused by the torment to her head which was like the pain of thorns pressing into her.",
+    "pred": "Cause: the torment to her head\nEffect: The worst pain of all",
+    "answer": "Cause: the torment\nEffect: The worst pain"
+  },
+  {
+    "id": "92e26684",
+    "text": "The genreal anesthetic cause unconsciousness and insensibility to paid and are used for major surgical procedures.",
+    "pred": "Cause: The genreal anesthetic\nEffect: unconsciousness and insensibility to paid",
+    "answer": "Cause: The genreal anesthetic\nEffect: unconsciousness"
+  },
+  {
+    "id": "b171fc67",
+    "text": "Even nuclear energy is among the causes of water pollution.",
+    "pred": "Cause: nuclear energy\nEffect: water pollution",
+    "answer": "Cause: Even nuclear energy\nEffect: water pollution"
+  },
+  {
+    "id": "63c0e534",
+    "text": "Landslides caused the majority of the deaths.",
+    "pred": "Cause: Landslides\nEffect: the majority of the deaths",
+    "answer": "Cause: Landslides\nEffect: the deaths"
+  },
+  {
+    "id": "0dd7b5b3",
+    "text": "Aware of the suffering caused by unmindful drinking, I am committed to cultivate good health, both physical and mental, for myself, my family, and my society.",
+    "pred": "Cause: unmindful drinking\nEffect: suffering",
+    "answer": "Cause: unmindful drinking\nEffect: the suffering"
+  },
+  {
+    "id": "00fe70b9",
+    "text": "As the molten metal cools, it hardens and assumes the shape created by the mold's cavity.",
+    "pred": "Cause: the molten metal cools\nEffect: it hardens",
+    "answer": "Cause: the mold's cavity\nEffect: the shape"
+  },
+  {
+    "id": "32991204",
+    "text": "The drag caused by the Earth's atmosphere works against a rocket or a water molecule.",
+    "pred": "Cause: The Earth's atmosphere\nEffect: drag",
+    "answer": "Cause: the Earth's atmosphere\nEffect: The drag"
+  },
+  {
+    "id": "087a3582",
+    "text": "Snails and slugs cause damage to seedlings, flowers, vegetables and shrubs.",
+    "pred": "Cause: Snails and slugs\nEffect: damage",
+    "answer": "Cause: Snails\nEffect: damage"
+  },
+  {
+    "id": "2528113d",
+    "text": "The explosion caused a gas leak on the pipeline near the village of Pouce Coupe, south of Dawson Creek.",
+    "pred": "Cause: The explosion\nEffect: a gas leak",
+    "answer": "Cause: The explosion\nEffect: a gas leak"
+  },
+  {
+    "id": "39cd98fb",
+    "text": "Vulvodynia is the cause of chronic vulval pain in the absence of skin disease and infection.",
+    "pred": "Cause: Vulvodynia\nEffect: chronic vulval pain",
+    "answer": "Cause: Vulvodynia\nEffect: chronic vulval pain"
+  },
+  {
+    "id": "43da8f9e",
+    "text": "Arcane Subtlety reduced the threat caused by Polymorph by 40% at max rank, though the threat caused by the spell is minimal.",
+    "pred": "Cause: Polymorph\nEffect: threat",
+    "answer": "Cause: Polymorph\nEffect: the threat"
+  },
+  {
+    "id": "0dbcdb02",
+    "text": "We estimate a wind speed associated with the devastation caused by the tornado.",
+    "pred": "Cause: the tornado\nEffect: the devastation",
+    "answer": "Cause: the tornado\nEffect: the devastation"
+  },
+  {
+    "id": "786af89e",
+    "text": "Like a catch-22 the worst part is that acne causes stress and stress triggers acne breakouts.",
+    "pred": "Cause: stress\nEffect: acne breakouts",
+    "answer": "Cause: acne\nEffect: stress"
+  },
+  {
+    "id": "6af28839",
+    "text": "The problem comes from the widgets resembling HTC's own Sense UI widgets.",
+    "pred": "Cause: the widgets resembling HTC's own Sense UI widgets\nEffect: The problem",
+    "answer": "Cause: the widgets\nEffect: The problem"
+  },
+  {
+    "id": "c2663427",
+    "text": "The storm resulted in 31 deaths and 2.5 million dollars damage.",
+    "pred": "Cause: The storm\nEffect: 31 deaths and 2.5 million dollars damage",
+    "answer": "Cause: The storm\nEffect: 31 deaths"
+  },
+  {
+    "id": "53fd0e22",
+    "text": "These chemical studies were directed toward proof of structure of the indole components of the seeds.",
+    "pred": "Cause: These chemical studies\nEffect: proof of structure",
+    "answer": "Cause: These chemical studies\nEffect: proof"
+  },
+  {
+    "id": "5803b751",
+    "text": "Smoke is one of the leading causes of kidney failures.",
+    "pred": "Cause: Smoke\nEffect: kidney failures",
+    "answer": "Cause: Smoke\nEffect: kidney failures"
+  },
+  {
+    "id": "a65ff9ab",
+    "text": "The reports regarding the casualties has been announced and the loss that has been caused by the quake is being estimated.",
+    "pred": "Cause: the quake\nEffect: the loss",
+    "answer": "Cause: the quake\nEffect: the loss"
+  },
+  {
+    "id": "464fda3e",
+    "text": "My problem is that the advertisement gives the impression that women in rural Bangladesh have 6 children.",
+    "pred": "Cause: the advertisement\nEffect: gives the impression that women in rural Bangladesh have 6 children",
+    "answer": "Cause: the advertisement\nEffect: the impression"
+  },
+  {
+    "id": "8f74e6e5",
+    "text": "In these cases, the disappointment from the purchase is not forgotten over time, but rather accumulates.",
+    "pred": "Cause: the purchase\nEffect: the disappointment",
+    "answer": "Cause: the purchase\nEffect: the disappointment"
+  },
+  {
+    "id": "77a0f443",
+    "text": "The radiation from the atomic bomb explosion is a typical acute radiation.",
+    "pred": "Cause: the atomic bomb explosion\nEffect: The radiation",
+    "answer": "Cause: the atomic bomb explosion\nEffect: The radiation"
+  },
+  {
+    "id": "1ffb449f",
+    "text": "I have found that I have extremely sensitive skin and most cleaners cause rash or a burning sensation if it has contact with my skin.",
+    "pred": "Cause: cleaners\nEffect: rash or a burning sensation",
+    "answer": "Cause: most cleaners\nEffect: rash"
+  },
+  {
+    "id": "f201237f",
+    "text": "The disruption has been caused by work being carried out by track operator Network Rail.",
+    "pred": "Cause: work being carried out by track operator Network Rail\nEffect: The disruption",
+    "answer": "Cause: work\nEffect: The disruption"
+  },
+  {
+    "id": "ebbfc614",
+    "text": "In a person who already has some neck tension from stress, such an event can lead to a long-term increase of neck tension.",
+    "pred": "Cause: such an event\nEffect: a long-term increase of neck tension",
+    "answer": "Cause: stress\nEffect: some neck tension"
+  },
+  {
+    "id": "d31335c3",
+    "text": "When a tsunami is generated by a strong offshore earthquake, its first waves would reach the outer coast minutes after the ground stops shaking.",
+    "pred": "Cause: a strong offshore earthquake\nEffect: its first waves would reach the outer coast minutes after the ground stops shaking",
+    "answer": "Cause: a strong offshore earthquake\nEffect: a tsunami"
+  },
+  {
+    "id": "9be504b4",
+    "text": "Infection is one of the commonest causes of death in burn patients, particularly.",
+    "pred": "Cause: Infection\nEffect: death",
+    "answer": "Cause: Infection\nEffect: death"
+  },
+  {
+    "id": "8ed296b9",
+    "text": "The software caused a pretty good drain on the CPU for some reason.",
+    "pred": "Cause: The software\nEffect: a pretty good drain on the CPU",
+    "answer": "Cause: The software\nEffect: a pretty good drain"
+  },
+  {
+    "id": "89f89135",
+    "text": "Overall, discomfort from braces is typically short in duration and easily managed.",
+    "pred": "Cause: braces\nEffect: discomfort",
+    "answer": "Cause: braces\nEffect: discomfort"
+  },
+  {
+    "id": "a8c684c8",
+    "text": "The crashes resulted in the collapse of much of the World Trade Center complex, the destruction of part of the southwest side of the Pentagon.",
+    "pred": "Cause: The crashes\nEffect: the collapse of much of the World Trade Center complex, the destruction of part of the southwest side of the Pentagon",
+    "answer": "Cause: The crashes\nEffect: the collapse"
+  },
+  {
+    "id": "42ff77d0",
+    "text": "The flooding, caused by a cyclone, came on the heels of a prolonged drought, which destroyed 60 percent of Fiji's sugar cane crop last year and cost more than 50 million Fijian dollars  in relief and rehabilitation.",
+    "pred": "Cause: a cyclone\nEffect: The flooding",
+    "answer": "Cause: a cyclone\nEffect: The flooding"
+  },
+  {
+    "id": "f1b82bbe",
+    "text": "Obama's economic policies are turning into a global disaster.",
+    "pred": "Cause: Obama's economic policies\nEffect: a global disaster",
+    "answer": "Cause: Obama's economic policies\nEffect: a global disaster"
+  },
+  {
+    "id": "d0754474",
+    "text": "Sip the tea slowly to reduce stomach pain from indigestion, bloating and feeling of fullness.",
+    "pred": "Cause: indigestion, bloating and feeling of fullness\nEffect: stomach pain",
+    "answer": "Cause: indigestion\nEffect: stomach pain"
+  },
+  {
+    "id": "8ba32529",
+    "text": "Whooping cough is another name for the pertussis, an infection of the airways caused by the bacteria bordetella pertussis.",
+    "pred": "Cause: the bacteria bordetella pertussis\nEffect: an infection of the airways",
+    "answer": "Cause: the bacteria bordetella pertussis\nEffect: the pertussis"
+  },
+  {
+    "id": "314bee29",
+    "text": "Sensitive pets experience rashes and discomfort from ticks and fleas.",
+    "pred": "Cause: ticks and fleas\nEffect: rashes and discomfort",
+    "answer": "Cause: ticks\nEffect: rashes"
+  },
+  {
+    "id": "0e5452f2",
+    "text": "Using the product around the house killed germs that were causing flu, colds or sore throat.",
+    "pred": "Cause: germs\nEffect: flu, colds or sore throat",
+    "answer": "Cause: germs\nEffect: flu"
+  },
+  {
+    "id": "bd3243df",
+    "text": "Discussion ensued from the Florida contingent on the fact that very stringent landowner protection laws in Florida make it imperative that the highest supportable appraised vallue be offered first.",
+    "pred": "Cause: very stringent landowner protection laws in Florida\nEffect: it imperative that the highest supportable appraised vallue be offered first",
+    "answer": "Cause: the Florida contingent\nEffect: Discussion"
+  },
+  {
+    "id": "282bc81e",
+    "text": "The pipeline had to face the following main concerns from opposition: disturbance of animal migration patterns, environmental damage from spills, geological concerns and the Alaskan permafrost.",
+    "pred": "Cause: the following main concerns from opposition\nEffect: disturbance of animal migration patterns, environmental damage from spills, geological concerns and the Alaskan permafrost",
+    "answer": "Cause: spills\nEffect: environmental damage"
+  },
+  {
+    "id": "7f4bda55",
+    "text": "Much like the virus that caused the 1918 flu pandemic, this new H1N1 flu virus affects young adults and school children in greater numbers.",
+    "pred": "Cause: the virus\nEffect: affects young adults and school children in greater numbers",
+    "answer": "Cause: the virus\nEffect: the 1918 flu pandemic"
+  },
+  {
+    "id": "e37739f0",
+    "text": "Increased reproductive toxicity of landfill leachate after degradation was caused by nitrite.",
+    "pred": "Cause: nitrite\nEffect: Increased reproductive toxicity of landfill leachate after degradation",
+    "answer": "Cause: nitrite\nEffect: Increased reproductive toxicity"
+  },
+  {
+    "id": "52eeb858",
+    "text": "The relative calm produced by the Shia ceasefire has coincided with what the CIA is now calling the \"near strategic defeat\" of al-Qaeda in Iraq.",
+    "pred": "Cause: The relative calm produced by the Shia ceasefire\nEffect: the \"near strategic defeat\" of al-Qaeda in Iraq",
+    "answer": "Cause: the Shia ceasefire\nEffect: The relative calm"
+  },
+  {
+    "id": "8f466fa2",
+    "text": "Swissair was a victim of the clandestine wealth-transfer plaguing the productive sector as a result of the falling interest-rate structure caused by bond speculation.",
+    "pred": "Cause: bond speculation\nEffect: falling interest-rate structure",
+    "answer": "Cause: the falling interest-rate structure\nEffect: a victim"
+  },
+  {
+    "id": "ee66c4c8",
+    "text": "Dry air, dust and wind dry out the nose and throat and cause nosebleeds, coughing, wheezing, and other short-term respiratory problems",
+    "pred": "Cause: Dry air, dust and wind\nEffect: nosebleeds, coughing, wheezing, and other short-term respiratory problems",
+    "answer": "Cause: Dry air\nEffect: nosebleeds"
+  },
+  {
+    "id": "3197cef3",
+    "text": "When the first model sank in August 1991, the crash caused a seismic event registering 3.0 on the Richter scale, and left nothing but a pile of debris at 220m of depth.",
+    "pred": "Cause: the crash\nEffect: a seismic event",
+    "answer": "Cause: the crash\nEffect: a seismic event"
+  },
+  {
+    "id": "b4d76bea",
+    "text": "Progress comes from constructive competition, and churches and religions can benefit greatly from it.",
+    "pred": "Cause: constructive competition\nEffect: benefit greatly",
+    "answer": "Cause: constructive competition\nEffect: Progress"
+  },
+  {
+    "id": "e28aa1e0",
+    "text": "The clock struck twelve with a loud chime that made me jump.",
+    "pred": "Cause: The clock struck twelve\nEffect: a loud chime",
+    "answer": "Cause: The clock\nEffect: a loud chime"
+  },
+  {
+    "id": "9847495f",
+    "text": "Various hormonal, bacterial and inflammatory disturbances cause acne.",
+    "pred": "Cause: Various hormonal, bacterial and inflammatory disturbances\nEffect: acne",
+    "answer": "Cause: Various hormonal, bacterial and inflammatory disturbances\nEffect: acne"
+  },
+  {
+    "id": "6dcda57e",
+    "text": "After the war, as the Midway was preparing for retirement, she was called upon one last time to the Philippines to help with an evacuation after the eruption of Mt. Pinatubo.",
+    "pred": "Cause: the eruption of Mt. Pinatubo\nEffect: an evacuation",
+    "answer": "Cause: the eruption\nEffect: an evacuation"
+  },
+  {
+    "id": "12b6b657",
+    "text": "Lavender is excellent in the reatment of headaches from fatigue and exhaustion.",
+    "pred": "Cause: fatigue and exhaustion\nEffect: headaches",
+    "answer": "Cause: fatigue\nEffect: headaches"
+  },
+  {
+    "id": "920b5d2f",
+    "text": "The alleged abuse resulted in bruises and swelling of the brain.",
+    "pred": "Cause: The alleged abuse\nEffect: bruises and swelling of the brain",
+    "answer": "Cause: The alleged abuse\nEffect: bruises"
+  },
+  {
+    "id": "eeee4de6",
+    "text": "The presentation uses animation to show how germs and microbes cause sickness, and outlines simple preventive measures.",
+    "pred": "Cause: germs and microbes\nEffect: sickness",
+    "answer": "Cause: germs\nEffect: sickness"
+  },
+  {
+    "id": "13480cfa",
+    "text": "Using solar electricity instead of conventional electricity sources helps to reduce pollution that causes smog, acid rain, respiratory illness and global warming.",
+    "pred": "Cause: pollution\nEffect: smog, acid rain, respiratory illness and global warming",
+    "answer": "Cause: pollution\nEffect: smog"
+  },
+  {
+    "id": "2ce44bb8",
+    "text": "The wire had caused a slight injury on the ventral side of the neck and at the base of horns.",
+    "pred": "Cause: The wire\nEffect: a slight injury",
+    "answer": "Cause: The wire\nEffect: a slight injury"
+  },
+  {
+    "id": "31e72935",
+    "text": "The election was caused by the appointment of Donald Sumner, formerly Conservative MP for Orpington, to be a county court judge.",
+    "pred": "Cause: the appointment of Donald Sumner\nEffect: The election",
+    "answer": "Cause: the appointment\nEffect: The election"
+  },
+  {
+    "id": "dba93b68",
+    "text": "A stereo buss outputs the stereo buss signal; a record buss outputs the record buss signal.",
+    "pred": "Cause: the stereo buss signal\nEffect: A stereo buss outputs\n",
+    "answer": "Cause: A stereo buss\nEffect: the stereo buss signal"
+  },
+  {
+    "id": "e3443b10",
+    "text": "The accolade was decided upon after an intense discussion between about 200 members.",
+    "pred": "Cause: an intense discussion\nEffect: The accolade was decided upon",
+    "answer": "Cause: an intense discussion\nEffect: The accolade"
+  },
+  {
+    "id": "d0e85fa2",
+    "text": "The hull caused a scratch on the eye and that is why it's not healing all the way.",
+    "pred": "Cause: The hull\nEffect: a scratch on the eye",
+    "answer": "Cause: The hull\nEffect: a scratch"
+  },
+  {
+    "id": "b0dcb9ac",
+    "text": "Getting help has reduced the time to reverse all the irritation that had been caused by the fungus.",
+    "pred": "Cause: the fungus\nEffect: irritation",
+    "answer": "Cause: the fungus\nEffect: all the irritation"
+  },
+  {
+    "id": "438b902c",
+    "text": "A fuel leak in one of the C-17s caused a delay on the morning of Nov. 7 as the crew was preparing for departure for Cairo, Egypt.",
+    "pred": "Cause: A fuel leak in one of the C-17s\nEffect: a delay",
+    "answer": "Cause: A fuel leak\nEffect: a delay"
+  },
+  {
+    "id": "f672512a",
+    "text": "The energy of emission produces the separation field.",
+    "pred": "Cause: The energy of emission\nEffect: the separation field",
+    "answer": "Cause: The energy\nEffect: the separation field"
+  },
+  {
+    "id": "a5247086",
+    "text": "The accident caused a major traffic snarl on the arterial road.",
+    "pred": "Cause: The accident\nEffect: a major traffic snarl",
+    "answer": "Cause: The accident\nEffect: a major traffic snarl"
+  },
+  {
+    "id": "4ebda1f6",
+    "text": "The violence resulted in the death of police \"capo\" Filippo Raciti, which caused widespread soul-searching and a week-long suspension of Italian football.",
+    "pred": "Cause: The violence\nEffect: the death of police \"capo\" Filippo Raciti",
+    "answer": "Cause: The violence\nEffect: the death"
+  },
+  {
+    "id": "f261eabc",
+    "text": "The dust, noise, and sleep deprivation produced by the construction are intolerable.",
+    "pred": "Cause: the construction\nEffect: The dust, noise, and sleep deprivation",
+    "answer": "Cause: the construction\nEffect: The dust"
+  },
+  {
+    "id": "f28a610c",
+    "text": "Plantar warts are caused by a virus that infects the outer layer of skin on the soles of the feet.",
+    "pred": "Cause: a virus\nEffect: Plantar warts",
+    "answer": "Cause: a virus\nEffect: Plantar warts"
+  },
+  {
+    "id": "b2121ba4",
+    "text": "More than 4500 tons of nitrogen oxides annually -- a pollutant that causes smog, acid rain, and contributes to asthma attacks and other breathing problems.",
+    "pred": "Cause: nitrogen oxides\nEffect: smog, acid rain, and contributes to asthma attacks and other breathing problems",
+    "answer": "Cause: a pollutant\nEffect: smog"
+  },
+  {
+    "id": "d2504ae5",
+    "text": "Companies face big risk from loss of key employees.",
+    "pred": "Cause: loss of key employees\nEffect: big risk",
+    "answer": "Cause: loss\nEffect: big risk"
+  },
+  {
+    "id": "086f6f72",
+    "text": "The author clearly got a great deal of pleasure from the work and did not allow his vast amount of material to force him into shallow generalizations.",
+    "pred": "Cause: the work\nEffect: a great deal of pleasure",
+    "answer": "Cause: the work\nEffect: pleasure"
+  },
+  {
+    "id": "c583b7d2",
+    "text": "The Fujita Scale is used to rate the intensity of a tornado by examining the damage caused by the tornado after it has passed over a man-made structure.",
+    "pred": "Cause: the tornado\nEffect: the damage",
+    "answer": "Cause: the tornado\nEffect: the damage"
+  },
+  {
+    "id": "5b7d3762",
+    "text": "A method of mitigating the effect of a market spike caused by the triggering and the election of a conditional order includes monitoring conditional orders.",
+    "pred": "Cause: the triggering and the election of a conditional order\nEffect: a market spike",
+    "answer": "Cause: the triggering\nEffect: a market spike"
+  },
+  {
+    "id": "24d16b17",
+    "text": "About 30 ducks were found dead in Klamath County in the past two days, and officials are investigating whether the deaths are from a cholera outbreak.",
+    "pred": "Cause: a cholera outbreak\nEffect: the deaths",
+    "answer": "Cause: a cholera outbreak\nEffect: the deaths"
+  },
+  {
+    "id": "4037b6e1",
+    "text": "Tsunamis are caused by the sudden displacement of large volumes of water.",
+    "pred": "Cause: the sudden displacement of large volumes of water\nEffect: Tsunamis",
+    "answer": "Cause: the sudden displacement\nEffect: Tsunamis"
+  },
+  {
+    "id": "15c2615e",
+    "text": "Heat, wind and smoke cause flight delays.",
+    "pred": "Cause: Heat, wind and smoke\nEffect: flight delays",
+    "answer": "Cause: Heat\nEffect: flight delays"
+  },
+  {
+    "id": "2ac37490",
+    "text": "A spaghetti pie served at a church dinner had caused the poisoning of one hundred people.",
+    "pred": "Cause: A spaghetti pie\nEffect: the poisoning of one hundred people",
+    "answer": "Cause: A spaghetti pie\nEffect: the poisoning"
+  },
+  {
+    "id": "b00c9b81",
+    "text": "Thus previous scientific estimates had overstated the devastation caused by the asteroid, since topographic and ecologic factors contributing to the result had not been taken into account.",
+    "pred": "Cause: the asteroid\nEffect: the devastation",
+    "answer": "Cause: the asteroid\nEffect: the devastation"
+  },
+  {
+    "id": "c205483c",
+    "text": "Alcohol and drugs directly cause suicide by significantly diminishing the reasoning of the person at the time of the suicide.",
+    "pred": "Cause: Alcohol and drugs\nEffect: suicide",
+    "answer": "Cause: Alcohol\nEffect: suicide"
+  },
+  {
+    "id": "63c132fd",
+    "text": "Three people had been killed in a fire after the quake and hundreds of people were injured.",
+    "pred": "Cause: the quake\nEffect: Three people had been killed in a fire after the quake and hundreds of people were injured.",
+    "answer": "Cause: the quake\nEffect: a fire"
+  },
+  {
+    "id": "7b9fc5ee",
+    "text": "The damages caused by mudslides, tremors, subsidence, superficial or underground water were verified, as well as swelling clay soils.",
+    "pred": "Cause: mudslides, tremors, subsidence, superficial or underground water\nEffect: The damages",
+    "answer": "Cause: mudslides\nEffect: The damages"
+  },
+  {
+    "id": "93eeaed6",
+    "text": "The boom and shaking was caused by the asteroid that passed Earth yesterday.",
+    "pred": "Cause: the asteroid that passed Earth yesterday\nEffect: The boom and shaking",
+    "answer": "Cause: the asteroid\nEffect: The boom"
+  },
+  {
+    "id": "cdeb57bf",
+    "text": "The pollution from animal factories is also destroying parts of the world's oceans.",
+    "pred": "Cause: The pollution from animal factories\nEffect: destroying parts of the world's oceans",
+    "answer": "Cause: animal factories\nEffect: The pollution"
+  },
+  {
+    "id": "2bc3e0ae",
+    "text": "A large tsunami triggered by the earthquake spread outward from off the Sumatran coast.",
+    "pred": "Cause: the earthquake\nEffect: A large tsunami",
+    "answer": "Cause: the earthquake\nEffect: A large tsunami"
+  },
+  {
+    "id": "5a9263ab",
+    "text": "The cutaneous mycoses are caused by a homogeneous group of keratinophilic fungi termed the dermatophytes.",
+    "pred": "Cause: a homogeneous group of keratinophilic fungi termed the dermatophytes\nEffect: The cutaneous mycoses",
+    "answer": "Cause: keratinophilic fungi\nEffect: The cutaneous mycoses"
+  },
+  {
+    "id": "36aec46a",
+    "text": "The incoming water caused a stain on the wall that, through the lens of pareidolia, looked like a bearded man with a big afro hairdo.",
+    "pred": "Cause: The incoming water\nEffect: a stain on the wall",
+    "answer": "Cause: The incoming water\nEffect: a stain"
+  },
+  {
+    "id": "53315142",
+    "text": "Bounding pulses are caused by the relatively low systemic arterial blood pressure due to the continuous runoff of blood from the aorta into the pulmonary artery.",
+    "pred": "Cause: the relatively low systemic arterial blood pressure\nEffect: Bounding pulses",
+    "answer": "Cause: the relatively low systemic arterial blood pressure\nEffect: Bounding pulses"
+  },
+  {
+    "id": "a57da8f6",
+    "text": "Information about the foodborne illness caused by salmonella bacteria.",
+    "pred": "Cause: salmonella bacteria\nEffect: foodborne illness",
+    "answer": "Cause: salmonella bacteria\nEffect: the foodborne illness"
+  },
+  {
+    "id": "443c9fad",
+    "text": "Bed sores  are caused by pressure, which cuts off blood flow to parts of the body.",
+    "pred": "Cause: pressure\nEffect: bed sores",
+    "answer": "Cause: pressure\nEffect: Bed sores"
+  },
+  {
+    "id": "ba99203f",
+    "text": "Most illnesses, including colds and flu, cause a toxic overload that also increases the stress on the kidneys.",
+    "pred": "Cause: a toxic overload\nEffect: increases the stress on the kidneys",
+    "answer": "Cause: colds\nEffect: a toxic overload"
+  },
+  {
+    "id": "8f6be90c",
+    "text": "The grief from sudden death is completely different from expected death, when families have time to prepare and say goodbye.",
+    "pred": "Cause: sudden death\nEffect: The grief",
+    "answer": "Cause: sudden death\nEffect: The grief"
+  },
+  {
+    "id": "e555995e",
+    "text": "The accident caused a traffic snarl on the ever busy bridge leading to diversions to other routes.",
+    "pred": "Cause: The accident\nEffect: a traffic snarl",
+    "answer": "Cause: The accident\nEffect: a traffic snarl"
+  },
+  {
+    "id": "d466bc4d",
+    "text": "The contortions are caused by gravitational interactions with the small satellites Prometheus and Pandora.",
+    "pred": "Cause: gravitational interactions with the small satellites Prometheus and Pandora\nEffect: The contortions",
+    "answer": "Cause: gravitational interactions\nEffect: The contortions"
+  },
+  {
+    "id": "84315223",
+    "text": "The shock wave was generated by an explosive made from RDX.",
+    "pred": "Cause: an explosive made from RDX\nEffect: The shock wave",
+    "answer": "Cause: an explosive\nEffect: The shock wave"
+  },
+  {
+    "id": "34b7969a",
+    "text": "Ordinary warts on the hands and feet are caused by viruses, which only affect humans.",
+    "pred": "Cause: viruses\nEffect: warts",
+    "answer": "Cause: viruses\nEffect: Ordinary warts"
+  },
+  {
+    "id": "9b61b217",
+    "text": "Headaches, dizziness, balance problems, and neck and back pain were caused by the work injury.",
+    "pred": "Cause: the work injury\nEffect: Headaches, dizziness, balance problems, and neck and back pain",
+    "answer": "Cause: the work injury\nEffect: Headaches"
+  },
+  {
+    "id": "477822fb",
+    "text": "Thus, evaluating capital punishment as a form of retribution is reduced by Sellin to merely estimating the proportion of capital murders that result in execution.",
+    "pred": "Cause: capital murders\nEffect: execution",
+    "answer": "Cause: capital murders\nEffect: execution"
+  },
+  {
+    "id": "4a0312cd",
+    "text": "Traffic vibrations on the street outside had caused the movement of the light.",
+    "pred": "Cause: Traffic vibrations\nEffect: the movement of the light",
+    "answer": "Cause: Traffic vibrations\nEffect: the movement"
+  },
+  {
+    "id": "06a75a9f",
+    "text": "I used to get terrible headaches from sinus infections that resulted in taking antibiotics a few times a year.",
+    "pred": "Cause: sinus infections\nEffect: terrible headaches",
+    "answer": "Cause: terrible headaches\nEffect: taking antibiotics"
+  },
+  {
+    "id": "2c25d601",
+    "text": "Later on that same day, an electrical short at the Farragut North station caused a fire on the tracks which shut down service three times over the course of the day.",
+    "pred": "Cause: an electrical short\nEffect: a fire on the tracks",
+    "answer": "Cause: an electrical short\nEffect: a fire"
+  },
+  {
+    "id": "ed5ab9b8",
+    "text": "The electricity is produced by 440 nuclear reactors in 31 countries.",
+    "pred": "Cause: 440 nuclear reactors\nEffect: The electricity is produced",
+    "answer": "Cause: 440 nuclear reactors\nEffect: The electricity"
+  },
+  {
+    "id": "31a9c886",
+    "text": "Information about Salmonellosis, an illness caused by a bacteria found in raw food, soil, or water.",
+    "pred": "Cause: a bacteria found in raw food, soil, or water\nEffect: Salmonellosis",
+    "answer": "Cause: a bacteria\nEffect: an illness"
+  },
+  {
+    "id": "280c588d",
+    "text": "The earthquake caused the failures of the electric power system, the water supply system, the sewer system, the telephone and telegraph systems.",
+    "pred": "Cause: The earthquake\nEffect: the failures of the electric power system, the water supply system, the sewer system, the telephone and telegraph systems",
+    "answer": "Cause: The earthquake\nEffect: the failures"
+  }
+]
