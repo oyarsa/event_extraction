@@ -122,11 +122,12 @@ time = "24:00:00"
 [jobs.rl]
 command = """
 cd self_critique
-"$VENV/bin/python" self_critique/rl/extract_train.py --config config/ch3/rl_${RUN}.yaml
+"$VENV/bin/python" self_critique/rl/extract_train.py --config config/ch3/rl_${RUN}.yaml ${RL_ARGS}
 """
 outputs = ["self_critique/output/ch3/rl/"]
 [jobs.rl.env]
 RUN = "fcr"
+RL_ARGS = ""
 [jobs.rl.slurm]
 partition = "gpu"
 time = "36:00:00"
