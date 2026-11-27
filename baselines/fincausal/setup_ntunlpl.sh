@@ -34,6 +34,9 @@ VIRTUAL_ENV="$ROOT/venv" uv pip install \
 STANZA_RESOURCES_DIR="$ROOT/stanza" "$ROOT/venv/bin/python" -c \
     "import stanza; stanza.download('en', processors='tokenize,pos', verbose=False)"
 
+# NLTK punkt, used by their copy of the official scorer (task2_evaluate.py).
+"$ROOT/venv/bin/python" -c "import nltk; nltk.download('punkt', download_dir='$ROOT/nltk_data', quiet=True)"
+
 # bert-base-cased as a local folder: transformers 2.9 resolves shortcut names to the
 # retired S3 URLs, but accepts a directory with config.json, vocab.txt, pytorch_model.bin.
 "$ROOT/venv/bin/python" - "$ROOT/bert-base-cased" <<'EOF'

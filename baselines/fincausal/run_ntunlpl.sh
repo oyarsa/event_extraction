@@ -17,6 +17,7 @@ SPLIT=$1
 ROOT=${NTUNLPL_ROOT:-/scratch/users/$USER/fleche/event_extraction-ch3/ntunlpl}
 PY="$ROOT/venv/bin/python"
 export STANZA_RESOURCES_DIR="$ROOT/stanza"
+export NLTK_DATA="$ROOT/nltk_data"  # punkt, for task2_evaluate.py
 SPLITS=baselines/fincausal/splits
 RUN=baselines/fincausal/runs/$SPLIT
 
