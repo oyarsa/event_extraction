@@ -184,6 +184,25 @@ EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
 [jobs.eval_score.slurm]
 time = "1:00:00"
 
+# Investigation: predict DS dev with the seq-tag model trained on MODEL_DS
+# (cross-dataset), e.g. to test whether 2024's FinCausal seq-tag row came from the
+# FCR model.
+[jobs.seqtag_xfer]
+command = """
+cd sequence_labelling
+mkdir -p models/ch3/${NAME}/xfer-${MODEL_DS}-on-${DS}
+"$VENV/bin/python" predict.py ../data/sequence_labelling/${DS}/dev.txt models/ch3/${NAME}/${MODEL_DS} 0 1 ${TOK} \
+    --batch_size 32 --output_path models/ch3/${NAME}/xfer-${MODEL_DS}-on-${DS} --output_name dev.conllu --device cuda
+"""
+outputs = ["sequence_labelling/models/ch3/"]
+[jobs.seqtag_xfer.env]
+DS = "fincausal"
+MODEL_DS = "fcr"
+NAME = "bert-base"
+TOK = "bert-base-cased"
+[jobs.seqtag_xfer.slurm]
+time = "0:30:00"
+
 # Same, for a seq-tag baseline: convert its dev predictions to tagged format first.
 [jobs.eval_score_seqtag]
 command = """
