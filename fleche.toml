@@ -163,3 +163,24 @@ TOK = "bert-base-cased"
 NAME = "bert-base"
 [jobs.seqtag.slurm]
 time = "6:00:00"
+
+# Score an RL run's per-item dev outputs with an evaluator (default: the Full FCR
+# evaluator). Needed for the weak-reward RL rows, whose in-run labels come from their
+# own weak reward model. RUN is the RL run directory name, FILE the results file.
+[jobs.eval_score]
+command = """
+cd evaluation
+"$VENV/bin/python" ../scripts/ch3_rl_to_evalinput.py ../self_critique/output/ch3/rl/${RUN}/${FILE} data/score/${RUN}.json
+"$VENV/bin/python" src/evaluation/classifier.py --config config/fcr-valid-deberta-v3-xsmall.json \
+    --model_name ${EVALUATOR} --do_train false --do_evaluation false --do_test false \
+    --do_inference true --infer_data_path data/score/${RUN}.json --output_name score-${RUN}
+"""
+inputs = ["evaluation/config/fcr-valid-deberta-v3-xsmall.json"]
+outputs = ["evaluation/output/classifier/"]
+[jobs.eval_score.env]
+RUN = "fcr"
+FILE = "eval_result.json"
+EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
+[jobs.eval_score.slurm]
+time = "1:00:00"
+
