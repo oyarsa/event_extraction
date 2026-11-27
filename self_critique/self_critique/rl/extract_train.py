@@ -57,6 +57,7 @@ from trl import (
     create_reference_model,
 )
 from trl.models.modeling_base import PreTrainedModelWrapper
+from trl.trainer.ppo_trainer import PPODecorators
 
 from self_critique.metric import fgcr_metric_cls
 from self_critique.util import (
@@ -313,6 +314,53 @@ def log_tensorboard(
     writer.add_scalar("eval/reward_ratio", ratio, n_iter)
 
 
+class SafePPOTrainer(PPOTrainer):
+    """PPOTrainer that skips the optimiser step when the gradients are not finite.
+
+    TRL "skips" a minibatch whose policy ratio exceeds `ratio_threshold` by multiplying
+    its loss by 0.0. When the ratio is infinite that gives NaN, the NaN gradients reach
+    the optimiser, the weights become NaN and the next generation crashes. This is TRL
+    0.9.4's `train_minibatch` unchanged, except that the optimiser step is skipped when
+    any gradient is non-finite (as mixed-precision training does on overflow). It only
+    changes runs that would otherwise have crashed.
+    """
+
+    nonfinite_skips: int = 0
+
+    @PPODecorators.empty_device_cache()
+    def train_minibatch(
+        self,
+        old_logprobs: torch.FloatTensor,
+        values: torch.FloatTensor,
+        logprobs: torch.FloatTensor,
+        logits: torch.FloatTensor,
+        vpreds: torch.FloatTensor,
+        mask: torch.LongTensor,
+        advantages: torch.FloatTensor,
+        returns: torch.FloatTensor,
+    ):
+        self.model.train()
+        loss_p, loss_v, train_stats = self.loss(
+            old_logprobs, values, logits, vpreds, logprobs, mask, advantages, returns
+        )
+        loss = loss_p + loss_v
+        self.accelerator.backward(loss)
+        if self.config.max_grad_norm is not None:
+            if self.accelerator.sync_gradients:
+                self.accelerator.clip_grad_norm_(
+                    self.model_params, self.config.max_grad_norm
+                )
+        # Not self.model_params: TRL stores it as a one-shot filter() iterator that
+        # is already exhausted here.
+        grads = [p.grad for p in self.model.parameters() if p.grad is not None]
+        if grads and bool(torch.stack([torch.isfinite(g).all() for g in grads]).all()):
+            self.optimizer.step()
+        else:
+            self.nonfinite_skips += 1
+        self.optimizer.zero_grad()
+        return train_stats
+
+
 class Evaluator(ABC):
     def run_reward(
         self,
@@ -352,7 +400,7 @@ def train_extract(
         use_score_scaling=args.use_reward_scaling,
         use_score_norm=args.use_reward_norm,
     )
-    ppo_trainer = PPOTrainer(
+    ppo_trainer = SafePPOTrainer(
         config=ppo_config,
         model=extract.model,
         ref_model=cast(PreTrainedModelWrapper, extract_ref),
@@ -423,10 +471,12 @@ def train_extract(
 
             # TRL warns (and skips the minibatch) when the policy ratio exceeds its
             # threshold. Record how often that happens instead of discarding it.
+            nonfinite_before = ppo_trainer.nonfinite_skips
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always")
                 stats = ppo_trainer.step(query_tensors, response_tensors, rewards)
             n_skipped = sum("Skipping batch" in str(w.message) for w in caught)
+            n_nonfinite = ppo_trainer.nonfinite_skips - nonfinite_before
             stats["metrics/reward_ratio"] = sum(
                 label == true_class for label in labels
             ) / len(labels)
@@ -444,6 +494,7 @@ def train_extract(
                     "reward_ratio": stats["metrics/reward_ratio"],
                     "response_len_mean": float(np.mean(response_lengths)),
                     "skipped_minibatches": n_skipped,
+                    "nonfinite_skipped_steps": n_nonfinite,
                     **scalar_stats(stats),
                 })
                 + "\n"
