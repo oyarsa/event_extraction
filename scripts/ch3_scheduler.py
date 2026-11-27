@@ -31,6 +31,7 @@ Tasks file: a JSON list of objects with
   args        extra fleche run arguments, e.g. ["--time", "0:40:00"] (optional)
   after       task names that must complete first (optional)
   hold        true to skip for now (optional)
+  small_gpu   true to also allow 24 GB GPUs (optional; small models only)
 """
 
 import json
@@ -46,6 +47,13 @@ LIMITS = {"gpu": 8, "interruptible_gpu": 8, "he_gpu": 4}
 CONSTRAINTS = {
     "gpu": "a100|h200|l40s",
     "interruptible_gpu": "a100|h100|l40s|a40",
+    "he_gpu": "a100",
+}
+# Small-model jobs (peak ~11 GB: evaluators, learning curve, BERT-base tagging) can
+# also use 24 GB cards with the same batch sizes. Tasks opt in with "small_gpu": true.
+CONSTRAINTS_SMALL = {
+    "gpu": "a100|h200|l40s",
+    "interruptible_gpu": "a100|h100|l40s|a40|a30|rtx6000",
     "he_gpu": "a100",
 }
 FINISHED = {"completed", "failed", "cancelled", "timeout"}
@@ -180,7 +188,8 @@ def adopt_orphan(task: dict, state: dict, started: datetime) -> dict | None:
 
 def submit(task: dict, partition: str, commit: str) -> dict:
     cmd = ["fleche", "run", task["job"], "--bg"]
-    cmd += ["--partition", partition, "--constraint", CONSTRAINTS[partition]]
+    constraints = CONSTRAINTS_SMALL if task.get("small_gpu") else CONSTRAINTS
+    cmd += ["--partition", partition, "--constraint", constraints[partition]]
     for key, val in task.get("env", {}).items():
         cmd += ["--env", f"{key}={val}"]
     cmd += ["--tag", f"exp={task['name']}", "--tag", f"commit={commit}"]
