@@ -141,6 +141,9 @@ time = "12:00:00"
 # SpanBERT-large is their best extractor. For that, set
 #   LM=SpanBERT/spanbert-large-cased TOK=bert-large-cased NAME=spanbert-large
 # (the SpanBERT checkpoint has no tokenizer config; bert-large-cased has its vocab).
+# FCR as Yang et al. extract it (per-text, role-free B/I/O; scripts/ch3_fcr_events.py):
+#   DS=fcr_events, with Adam + linear LR decay (TRAIN_ARGS=--lr-decay), best dev epoch;
+#   scored with scripts/ch3_fcr_task2_metric.py.
 [jobs.seqtag]
 command = """
 cd sequence_labelling
@@ -149,7 +152,7 @@ out=models/ch3/${NAME}/${DS}
 mkdir -p "$out"
 "$VENV/bin/python" train.py "$data/train.txt" "$data/dev.txt" 0 1 ${LM} --tokenizer_name ${TOK} \
     --separator " " --device cuda --save_path "$out" --fine_tune --run-name "ch3-${NAME}-${DS}" \
-    --logfile "$out/train.log" --lr 3e-5 --batch_size 32 --epochs 4 --no-crf
+    --logfile "$out/train.log" --lr ${LR} --batch_size 32 --epochs ${EPOCHS} --no-crf ${TRAIN_ARGS}
 for split in dev test; do
     if [ -f "$data/$split.txt" ]; then
         "$VENV/bin/python" predict.py "$data/$split.txt" "$out" 0 1 ${TOK} \
@@ -163,6 +166,9 @@ DS = "fcr"
 LM = "bert-base-cased"
 TOK = "bert-base-cased"
 NAME = "bert-base"
+LR = "3e-5"
+EPOCHS = "4"
+TRAIN_ARGS = ""
 [jobs.seqtag.slurm]
 time = "6:00:00"
 

@@ -29,6 +29,7 @@ def train_model(
     target_classes,
     label_encoder,
     device,
+    scheduler=None,
 ):  # sourcery skip: low-code-quality
     # create to Meter's classes to track the performance of the model during
     # training and evaluating
@@ -69,6 +70,8 @@ def train_model(
 
             loss.backward()
             optimizer.step()
+            if scheduler is not None:
+                scheduler.step()
 
             # get the current metrics (average over all the train)
             loss, _, _, micro_f1, _, _, macro_f1 = train_meter.update_params(
@@ -180,6 +183,13 @@ def main(args: argparse.Namespace) -> None:
         lang_model, input_size, len(label_encoder.classes_), args.fine_tune
     ).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
+    scheduler = None
+    if args.lr_decay:
+        # Linear decay to 0 over all training steps (no warm-up).
+        total = args.epochs * len(train_loader)
+        scheduler = torch.optim.lr_scheduler.LambdaLR(
+            optimizer, lambda step: max(0.0, 1 - step / total)
+        )
 
     if args.crf:
         criterion = CRF(len(label_encoder.classes_), batch_first=True).to(device)
@@ -219,6 +229,7 @@ def main(args: argparse.Namespace) -> None:
         target_classes,
         label_encoder,
         device,
+        scheduler,
     )
 
 
@@ -276,6 +287,11 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--lr", type=float, help="Optimiser learning rate", default=2e-4
+    )
+    parser.add_argument(
+        "--lr-decay",
+        action="store_true",
+        help="Decay the learning rate linearly to 0 over training (default: constant).",
     )
     parser.add_argument(
         "--tokenizer_name",
