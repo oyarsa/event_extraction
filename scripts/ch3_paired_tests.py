@@ -7,6 +7,9 @@ Metrics (the thesis ones):
   per-item counts rather than averaging per-item F1.
 - EM: mean over items of the Cause/Effect exact-match average (decomposes per item).
 - HP: share of items the Full evaluator labels VALID.
+- With --fincausal, also F1o / EMo: the official FinCausal scorer as used for the
+  thesis FinCausal rows (self_critique/scripts/fincausal_eval.py: weighted token-label
+  F1 over -, C, E pooled over items; exact match of all token labels).
 
 Approximate randomisation (Noreen 1989; Yeh 2000): for R shuffles, swap the two
 systems' outputs on each item with probability 0.5 and recompute the metric
@@ -44,6 +47,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "chatgpt"))
 from metrics import StructureFormat, get_tokens, parse_instance  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "self_critique/scripts"))
+import fincausal_eval as fe  # noqa: E402  (official FinCausal scorer, JSON wrapper)
+
+FC_CLASSES = ("-", "C", "E")
 
 KINDS = ("Cause", "Effect")
 
@@ -86,6 +94,36 @@ def item_counts(output: str, gold: str) -> np.ndarray:
     return np.array(out, dtype=float)
 
 
+def fc_counts(text: str, output: str, gold: str) -> np.ndarray:
+    """Official FinCausal scorer, per item: tp/fp/fn per class (-, C, E) + exact match.
+
+    Mirrors fincausal_eval.evaluate_files: each item scored on its own (the JSON
+    wrapper gives items plain indices, so no multi-relation pooling); weighted
+    P/R/F1 over -, C, E pooled over all tokens; EM = all token labels equal."""
+    gc, ge = fe.parse_instance(gold)
+    pc, pe = fe.parse_instance(output)
+    g = fe.encode_causal_tokens(text, gc, ge)
+    p = fe.encode_causal_tokens(text, pc, pe)
+    out = []
+    for c in FC_CLASSES:
+        tp = sum(x == c and y == c for x, y in zip(g, p))
+        out += [tp, sum(y == c and x != c for x, y in zip(g, p)), sum(x == c and y != c for x, y in zip(g, p))]
+    out.append(float(g == p))
+    return np.array(out, dtype=float)
+
+
+def fc_f1_from_sums(s: np.ndarray) -> np.ndarray:
+    """Weighted F1 over -, C, E from summed tp/fp/fn (sklearn 'weighted', zero_division=0)."""
+    num = np.zeros(s.shape[:-1])
+    support = np.zeros(s.shape[:-1])
+    for k in range(3):
+        tp, fp, fn = s[..., 3 * k], s[..., 3 * k + 1], s[..., 3 * k + 2]
+        f1 = np.divide(2 * tp, 2 * tp + fp + fn, out=np.zeros_like(tp), where=(2 * tp + fp + fn) != 0)
+        num = num + f1 * (tp + fn)
+        support = support + (tp + fn)
+    return np.divide(num, support, out=np.zeros_like(num), where=support != 0)
+
+
 def pair(a: list[dict], b: list[dict]):
     assert len(a) == len(b), f"different lengths: {len(a)} vs {len(b)}"
     bad = [i for i, (x, y) in enumerate(zip(a, b)) if norm(x["input"]) != norm(y["input"])]
@@ -110,7 +148,7 @@ def f1_from_sums(s: np.ndarray) -> np.ndarray:
     return (f1s[0] + f1s[1]) / 2
 
 
-def ar_test(ca, cb, hp_a, hp_b, shuffles: int, seed: int) -> dict:
+def ar_test(ca, cb, hp_a, hp_b, shuffles: int, seed: int, fa=None, fb=None) -> dict:
     rng = np.random.default_rng(seed)
     n = len(ca)
     swap = rng.random((shuffles, n)) < 0.5
@@ -122,9 +160,16 @@ def ar_test(ca, cb, hp_a, hp_b, shuffles: int, seed: int) -> dict:
     d = f1_from_sums(keep @ ca + swp @ cb) - f1_from_sums(swp @ ca + keep @ cb)
     res["F1"] = (100 * f1_from_sums(ca.sum(0)), 100 * f1_from_sums(cb.sum(0)), obs, d)
 
+    if fa is not None:
+        obs = fc_f1_from_sums(fa.sum(0)) - fc_f1_from_sums(fb.sum(0))
+        d = fc_f1_from_sums(keep @ fa + swp @ fb) - fc_f1_from_sums(swp @ fa + keep @ fb)
+        res["F1o"] = (100 * fc_f1_from_sums(fa.sum(0)), 100 * fc_f1_from_sums(fb.sum(0)), obs, d)
+
     em_a = (ca[:, 3] + ca[:, 7]) / 2
     em_b = (cb[:, 3] + cb[:, 7]) / 2
     pairs = [("EM", em_a, em_b)]
+    if fa is not None:
+        pairs.append(("EMo", fa[:, 9], fb[:, 9]))
     if hp_a is not None:
         pairs.append(("HP", hp_a, hp_b))
     for name, xa, xb in pairs:
@@ -147,11 +192,18 @@ def main() -> None:
     ap.add_argument("--shuffles", type=int, default=10_000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--fincausal", action="store_true",
+                    help="also test the official FinCausal scorer's F1 (F1o) and EM (EMo)")
     args = ap.parse_args()
     name_a, spec_a = args.a.split("=", 1)
     name_b, spec_b = args.b.split("=", 1)
-    ca, cb, hp_a, hp_b, gold_diff = pair(load_system(spec_a), load_system(spec_b))
-    res = ar_test(ca, cb, hp_a, hp_b, args.shuffles, args.seed)
+    sys_a, sys_b = load_system(spec_a), load_system(spec_b)
+    ca, cb, hp_a, hp_b, gold_diff = pair(sys_a, sys_b)
+    fa = fb = None
+    if args.fincausal:
+        fa = np.array([fc_counts(x["input"], x["output"], x["gold"]) for x in sys_a])
+        fb = np.array([fc_counts(y["input"], y["output"], y["gold"]) for y in sys_b])
+    res = ar_test(ca, cb, hp_a, hp_b, args.shuffles, args.seed, fa, fb)
     if args.json:
         print(json.dumps({"a": name_a, "b": name_b, "n": len(ca),
                           "b_gold_differs": int(gold_diff), "results": res}))
