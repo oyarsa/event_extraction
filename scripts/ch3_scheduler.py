@@ -3,15 +3,22 @@
 
 CREATE limits how many jobs one user can have in each partition, queued jobs
 included. This keeps a local task list and, every POLL seconds, submits the next
-eligible tasks to the first preferred partition with a free slot.
+eligible tasks to the first preferred partition with a free slot. Counts always come
+from squeue, so they include every job of this user, not only this scheduler's.
 
 A task is eligible when it is not on hold and every task in its `after` list has
 completed. Holds are how results get checked before their dependents run: a task
 stays held until someone edits the tasks file.
 
-The scheduler exits as soon as a submitted job finishes (completed, failed or
-cancelled), so the result can be checked before anything else is submitted. Run it
-again to continue; the state file remembers what was submitted.
+The scheduler exits as soon as a submitted job finishes (completed, failed,
+cancelled or timed out), so the result can be checked before anything else is
+submitted. Run it again to continue; the state file remembers what was submitted.
+
+`fleche run` can time out on a slow sbatch and still submit the job, sometimes twice,
+sometimes without recording it. So after every submission attempt the scheduler
+reads squeue: duplicates are cancelled, a job submitted by a failed attempt is
+adopted, and a partition over its limit loses the job just submitted. Jobs fleche
+has no record of are tracked by Slurm ID (squeue while queued, sacct afterwards).
 
 Usage: ch3_scheduler.py TASKS_JSON STATE_JSON  (run from the workspace root)
 
@@ -31,7 +38,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 LIMITS = {"gpu": 8, "interruptible_gpu": 8, "he_gpu": 4}
@@ -42,7 +49,18 @@ CONSTRAINTS = {
     "he_gpu": "a100",
 }
 FINISHED = {"completed", "failed", "cancelled", "timeout"}
+SACCT_STATES = {
+    "COMPLETED": "completed",
+    "FAILED": "failed",
+    "CANCELLED": "cancelled",
+    "TIMEOUT": "timeout",
+    "OUT_OF_MEMORY": "failed",
+    "NODE_FAIL": "failed",
+    "PREEMPTED": "cancelled",
+}
 POLL = 120
+
+Job = tuple[str, str, str]  # (slurm id, job name, partition)
 
 
 def log(msg: str) -> None:
@@ -56,35 +74,31 @@ def sh(cmd: list[str], timeout: int = 180) -> str:
     return out.stdout
 
 
-def squeue_jobs() -> list[tuple[str, str, str]]:
-    """(slurm id, job name, partition) of this user's queued and running jobs."""
-    out = sh(["fleche", "exec", "--no-sync", "squeue -u $USER -h -o '%i|%j|%P'"])
+def remote(command: str, timeout: int = 180) -> str:
+    return sh(["fleche", "exec", "--no-sync", command], timeout=timeout)
+
+
+def squeue_jobs() -> list[Job]:
+    """This user's queued and running jobs."""
     jobs = []
-    for line in out.splitlines():
+    for line in remote("squeue -u $USER -h -o '%i|%j|%P'").splitlines():
         parts = line.strip().split("|")
         if len(parts) == 3 and parts[0].isdigit():
             jobs.append((parts[0], parts[1], parts[2]))
     return jobs
 
 
-def cancel_duplicates(jobs: list[tuple[str, str, str]], tracked: dict[str, str]) -> None:
-    """Cancel Slurm jobs that share a tracked fleche job's name but not its Slurm ID.
-
-    A slow SSH call during `fleche run` can make fleche retry sbatch, leaving an
-    untracked copy that would write to the same output directory.
-    """
-    for slurm_id, name, _ in jobs:
-        if name in tracked and tracked[name] and slurm_id != tracked[name]:
-            sh(["fleche", "exec", "--no-sync", f"scancel {slurm_id}"])
-            log(f"CANCELLED duplicate Slurm job {slurm_id} of {name}")
+def sacct_status(slurm_id: str) -> str | None:
+    out = remote(f"sacct -j {slurm_id} -n -X -o State%30")
+    for line in out.splitlines():
+        state = line.strip().split(" ")[0].rstrip("+")
+        if state in SACCT_STATES:
+            return SACCT_STATES[state]
+    return None
 
 
-def partition_counts(jobs: list[tuple[str, str, str]]) -> dict[str, int]:
-    counts = dict.fromkeys(LIMITS, 0)
-    for _, _, part in jobs:
-        if part in counts:
-            counts[part] += 1
-    return counts
+def scancel(slurm_id: str) -> None:
+    remote(f"scancel {slurm_id}")
 
 
 def fleche_jobs() -> dict[str, dict]:
@@ -92,26 +106,79 @@ def fleche_jobs() -> dict[str, dict]:
     return {j["id"]: j for j in data}
 
 
-def live_counts(state: dict) -> dict[str, int]:
-    """Current per-partition job counts from squeue, after cancelling duplicates.
+def refresh(state: dict, fjobs: dict[str, dict], jobs: list[Job]) -> None:
+    """Update each task's status, preferring fleche's record, else Slurm's."""
+    queued = {sid for sid, _, _ in jobs}
+    for info in state.values():
+        fjob = fjobs.get(info["job_id"])
+        if fjob is not None:
+            info["status"] = fjob["status"]
+            info["slurm_id"] = info.get("slurm_id") or str(fjob.get("slurm_id") or "")
+        elif info.get("slurm_id") and info.get("status") not in FINISHED:
+            if info["slurm_id"] in queued:
+                info["status"] = "queued"
+            else:
+                info["status"] = sacct_status(info["slurm_id"]) or info["status"]
 
-    Counts every job of this user in each partition, including ones not submitted by
-    this scheduler, since the cluster limits apply to all of them.
-    """
+
+def cancel_duplicates(state: dict, jobs: list[Job]) -> list[Job]:
+    """Cancel Slurm jobs named like a tracked job but with another Slurm ID."""
+    tracked = {i["job_id"]: i.get("slurm_id") for i in state.values()}
+    kept = []
+    for sid, name, part in jobs:
+        if name in tracked and tracked[name] and sid != tracked[name]:
+            scancel(sid)
+            log(f"CANCELLED duplicate Slurm job {sid} of {name}")
+        else:
+            kept.append((sid, name, part))
+    return kept
+
+
+def counts_of(jobs: list[Job]) -> dict[str, int]:
+    counts = dict.fromkeys(LIMITS, 0)
+    for _, _, part in jobs:
+        if part in counts:
+            counts[part] += 1
+    return counts
+
+
+def fleche_id_time(job: str, name: str) -> datetime | None:
+    """Creation time encoded in a fleche job ID such as rl-20261127-045518-250-ovk6."""
+    m = re.fullmatch(rf"{re.escape(job)}-(\d{{8}})-(\d{{6}})-\d{{3}}-\w+", name)
+    if not m:
+        return None
+    return datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M%S")
+
+
+def adopt_orphan(task: dict, state: dict, started: datetime) -> dict | None:
+    """Find a job a failed `fleche run` submitted anyway; cancel any extra copies."""
+    time.sleep(30)
+    known = {i["job_id"] for i in state.values()}
     fjobs = fleche_jobs()
     jobs = squeue_jobs()
-    tracked = {
-        i["job_id"]: str(fjobs.get(i["job_id"], {}).get("slurm_id") or "")
-        for i in state.values()
+    cands = []
+    for sid, name, part in jobs:
+        created = fleche_id_time(task["job"], name)
+        if name not in known and created and created >= started - timedelta(minutes=1):
+            cands.append((int(sid), sid, name, part))
+    if not cands:
+        return None
+    cands.sort()
+    _, sid, name, part = cands[0]
+    for _, extra_sid, extra_name, _ in cands[1:]:
+        scancel(extra_sid)
+        log(f"CANCELLED extra orphan Slurm job {extra_sid} ({extra_name})")
+    untracked = name not in fjobs
+    return {
+        "job_id": name,
+        "slurm_id": sid,
+        "partition": part,
+        "status": "queued",
+        "untracked_by_fleche": untracked,
     }
-    cancel_duplicates(jobs, tracked)
-    jobs = [
-        j for j in jobs if not (j[1] in tracked and tracked[j[1]] and j[0] != tracked[j[1]])
-    ]
-    return partition_counts(jobs)
 
 
-def submit(task: dict, partition: str, commit: str) -> str:
+def submit(task: dict, partition: str, commit: str) -> dict:
     cmd = ["fleche", "run", task["job"], "--bg"]
     cmd += ["--partition", partition, "--constraint", CONSTRAINTS[partition]]
     for key, val in task.get("env", {}).items():
@@ -122,10 +189,16 @@ def submit(task: dict, partition: str, commit: str) -> str:
         cmd += ["--note", note]
     cmd += task.get("args", [])
     out = sh(cmd, timeout=600)
-    match = re.search(r"Job ID: (\S+)", out)
-    if not match:
+    job = re.search(r"Job ID: (\S+)", out)
+    slurm = re.search(r"Slurm ID: (\d+)", out)
+    if not job:
         raise RuntimeError(f"No job ID in fleche output:\n{out}")
-    return match.group(1)
+    return {
+        "job_id": job.group(1),
+        "slurm_id": slurm.group(1) if slurm else "",
+        "partition": partition,
+        "status": "pending",
+    }
 
 
 def main() -> None:
@@ -134,12 +207,14 @@ def main() -> None:
     commit = sh(["jj", "log", "-r", "@-", "--no-graph", "-T", "commit_id.short(7)"])
     commit = commit.strip()
 
+    def save() -> None:
+        state_path.write_text(json.dumps(state, indent=2))
+
     while True:
         tasks = json.loads(tasks_path.read_text())
-        fjobs = fleche_jobs()
-        for name, info in state.items():
-            job = fjobs.get(info["job_id"], {})
-            info["status"] = job.get("status", info.get("status", "?"))
+        jobs = squeue_jobs()
+        refresh(state, fleche_jobs(), jobs)
+        save()
 
         newly_done = [
             n for n, i in state.items() if i["status"] in FINISHED and not i.get("seen")
@@ -148,10 +223,10 @@ def main() -> None:
             for name in newly_done:
                 state[name]["seen"] = True
                 log(f"FINISHED {name}: {state[name]['status']} ({state[name]['job_id']})")
-            state_path.write_text(json.dumps(state, indent=2))
+            save()
             return
 
-        counts = live_counts(state)
+        counts = counts_of(cancel_duplicates(state, jobs))
         done = {n for n, i in state.items() if i["status"] == "completed"}
         for task in tasks:
             name = task["name"]
@@ -163,30 +238,42 @@ def main() -> None:
             if not free:
                 continue
             part = free[0]
-            job_id = submit(task, part, commit)
-            state[name] = {"job_id": job_id, "partition": part, "status": "pending"}
-            state_path.write_text(json.dumps(state, indent=2))
-            log(f"SUBMITTED {name} -> {part} ({job_id})")
-            # Recount from squeue after every submission (catches a double sbatch
-            # straight away) and never stay over a limit.
-            counts = live_counts(state)
+            started = datetime.now()
+            try:
+                state[name] = submit(task, part, commit)
+                log(f"SUBMITTED {name} -> {part} ({state[name]['job_id']})")
+            except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                log(f"SUBMIT ERROR {name} -> {part}: {str(exc).splitlines()[-1]}")
+                orphan = adopt_orphan(task, state, started)
+                if orphan is None:
+                    log(f"No job found for {name}; will retry on the next poll")
+                    counts = counts_of(cancel_duplicates(state, squeue_jobs()))
+                    continue
+                state[name] = orphan
+                log(f"ADOPTED {name}: {orphan['job_id']} (Slurm {orphan['slurm_id']})")
+            save()
+            # Recount from squeue after every submission and never stay over a limit.
+            counts = counts_of(cancel_duplicates(state, squeue_jobs()))
+            part = state[name]["partition"]
             if counts[part] > LIMITS[part]:
-                sh(["fleche", "cancel", job_id, "-y"], timeout=300)
+                if state[name].get("slurm_id"):
+                    scancel(state[name]["slurm_id"])
+                else:
+                    sh(["fleche", "cancel", state[name]["job_id"], "-y"], timeout=300)
+                log(f"OVER LIMIT on {part} ({counts[part]}); cancelled {name}")
                 del state[name]
-                state_path.write_text(json.dumps(state, indent=2))
-                log(f"OVER LIMIT on {part} ({counts[part]}); cancelled {name} ({job_id})")
-                counts = live_counts(state)
+                save()
+                time.sleep(10)
+                counts = counts_of(cancel_duplicates(state, squeue_jobs()))
 
         remaining = [
             t["name"] for t in tasks if t["name"] not in state and not t.get("hold")
         ]
         active = [n for n, i in state.items() if i["status"] not in FINISHED]
+        log(f"slots {counts} | active {len(active)} | waiting to submit {len(remaining)}")
         if not remaining and not active:
             log("Nothing left to submit or wait for.")
             return
-        log(
-            f"slots {counts} | active {len(active)} | waiting to submit {len(remaining)}"
-        )
         time.sleep(POLL)
 
 
