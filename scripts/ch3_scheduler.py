@@ -92,6 +92,25 @@ def fleche_jobs() -> dict[str, dict]:
     return {j["id"]: j for j in data}
 
 
+def live_counts(state: dict) -> dict[str, int]:
+    """Current per-partition job counts from squeue, after cancelling duplicates.
+
+    Counts every job of this user in each partition, including ones not submitted by
+    this scheduler, since the cluster limits apply to all of them.
+    """
+    fjobs = fleche_jobs()
+    jobs = squeue_jobs()
+    tracked = {
+        i["job_id"]: str(fjobs.get(i["job_id"], {}).get("slurm_id") or "")
+        for i in state.values()
+    }
+    cancel_duplicates(jobs, tracked)
+    jobs = [
+        j for j in jobs if not (j[1] in tracked and tracked[j[1]] and j[0] != tracked[j[1]])
+    ]
+    return partition_counts(jobs)
+
+
 def submit(task: dict, partition: str, commit: str) -> str:
     cmd = ["fleche", "run", task["job"], "--bg"]
     cmd += ["--partition", partition, "--constraint", CONSTRAINTS[partition]]
@@ -132,14 +151,7 @@ def main() -> None:
             state_path.write_text(json.dumps(state, indent=2))
             return
 
-        jobs = squeue_jobs()
-        tracked = {
-            i["job_id"]: str(fjobs.get(i["job_id"], {}).get("slurm_id") or "")
-            for i in state.values()
-        }
-        cancel_duplicates(jobs, tracked)
-        jobs = [j for j in jobs if not (j[1] in tracked and tracked[j[1]] and j[0] != tracked[j[1]])]
-        counts = partition_counts(jobs)
+        counts = live_counts(state)
         done = {n for n, i in state.items() if i["status"] == "completed"}
         for task in tasks:
             name = task["name"]
@@ -150,11 +162,20 @@ def main() -> None:
             free = [p for p in task["partitions"] if counts[p] < LIMITS[p]]
             if not free:
                 continue
-            job_id = submit(task, free[0], commit)
-            counts[free[0]] += 1
-            state[name] = {"job_id": job_id, "partition": free[0], "status": "pending"}
+            part = free[0]
+            job_id = submit(task, part, commit)
+            state[name] = {"job_id": job_id, "partition": part, "status": "pending"}
             state_path.write_text(json.dumps(state, indent=2))
-            log(f"SUBMITTED {name} -> {free[0]} ({job_id})")
+            log(f"SUBMITTED {name} -> {part} ({job_id})")
+            # Recount from squeue after every submission (catches a double sbatch
+            # straight away) and never stay over a limit.
+            counts = live_counts(state)
+            if counts[part] > LIMITS[part]:
+                sh(["fleche", "cancel", job_id, "-y"], timeout=300)
+                del state[name]
+                state_path.write_text(json.dumps(state, indent=2))
+                log(f"OVER LIMIT on {part} ({counts[part]}); cancelled {name} ({job_id})")
+                counts = live_counts(state)
 
         remaining = [
             t["name"] for t in tasks if t["name"] not in state and not t.get("hold")
