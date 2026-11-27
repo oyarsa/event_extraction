@@ -14,6 +14,7 @@ VENV = "/scratch/users/${SSH_USER}/fleche/${PROJECT}/venv-py312"
 PYTHONUNBUFFERED = "1"
 TOKENIZERS_PARALLELISM = "false"
 
+# Time limits are ~2-3x observed runtimes: long requests block backfill.
 # A100s, as in 2024, so the 2024 batch sizes fit. Short, restartable jobs go to
 # interruptible_gpu; SFT and RL go to gpu (2-day limit, not preempted).
 [slurm]
@@ -56,7 +57,7 @@ outputs = ["evaluation/output/classifier/"]
 [jobs.eval.env]
 EVAL_ARGS = ""
 [jobs.eval.slurm]
-time = "12:00:00"
+time = "3:00:00"
 
 # Weak-to-strong evaluator (both stages). RATIO in {0.3, 0.5, 0.8}.
 [jobs.eval_weak]
@@ -78,7 +79,7 @@ outputs = ["evaluation/output/classifier/", "evaluation/data/weak/"]
 [jobs.eval_weak.env]
 RATIO = "0.5"
 [jobs.eval_weak.slurm]
-time = "16:00:00"
+time = "5:00:00"
 
 # Learning curve point: Full evaluator trained on the first N items of the
 # weakly-labelled training file (hand-labelled first), tested on the full test set.
@@ -102,7 +103,7 @@ outputs = ["evaluation/output/classifier/"]
 [jobs.eval_curve.env]
 N = "1000"
 [jobs.eval_curve.slurm]
-time = "12:00:00"
+time = "3:00:00"
 
 # SFT. DS in {fcr, fincausal, scite}.
 [jobs.sft]
@@ -116,7 +117,7 @@ DS = "fcr"
 SFT_ARGS = ""
 [jobs.sft.slurm]
 partition = "gpu"
-time = "24:00:00"
+time = "6:00:00"
 
 # RL. RUN in {fcr, fincausal, scite, fcr_weak_0.3, fcr_weak_0.5, fcr_weak_0.8}.
 [jobs.rl]
@@ -130,7 +131,7 @@ RUN = "fcr"
 RL_ARGS = ""
 [jobs.rl.slurm]
 partition = "gpu"
-time = "36:00:00"
+time = "12:00:00"
 
 # Sequence-tagging baseline (config/bert_nocrf.fish: bert-base-cased, lr 3e-5, batch 32,
 # 4 epochs, no CRF). DS in {fcr, fincausal, scite}. Predicts on dev (and test for FCR).
@@ -161,4 +162,4 @@ LM = "bert-base-cased"
 TOK = "bert-base-cased"
 NAME = "bert-base"
 [jobs.seqtag.slurm]
-time = "8:00:00"
+time = "6:00:00"
