@@ -60,12 +60,13 @@ FINISHED = {"completed", "failed", "cancelled", "timeout"}
 
 # Scratch quota guard. On 2026-11-27 14:15 our scratch hit its quota and every job of
 # ours died with exit 1 and no traceback (writes, including stderr, failed). The quota
-# isn't readable on CREATE (no CephFS quota xattrs; df shows the whole filesystem), so
+# limit is shown by CREATE's `quotas` command, but its usage is a periodic snapshot, so
 # measure: a small probe write every poll, and `du` of the scratch root every DU_EVERY
 # against an assumed QUOTA_GB. No submissions while either check fails.
 SCRATCH = "/scratch/users/$USER"
-# Probably ~190 GB: 153 GB used after freeing ~36 GB when it filled on 2026-11-27.
-QUOTA_GB = 190
+# From CREATE's `quotas` command (/usr/local/bin/quotas): /scratch/users/<user> is 200
+# GB. Its usage column is a periodic snapshot, not live, so usage is measured with du.
+QUOTA_GB = 200
 MARGIN_GB = 25
 DU_EVERY = timedelta(minutes=30)
 SACCT_STATES = {
