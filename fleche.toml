@@ -184,3 +184,25 @@ EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
 [jobs.eval_score.slurm]
 time = "1:00:00"
 
+# Same, for a seq-tag baseline: convert its dev predictions to tagged format first.
+[jobs.eval_score_seqtag]
+command = """
+cd evaluation
+"$VENV/bin/python" ../sequence_labelling/scripts/convert_sequence_output_to_tag.py \
+    ../sequence_labelling/models/ch3/${NAME}/${DS}/dev.conllu \
+    ../sequence_labelling/models/ch3/${NAME}/${DS}/dev_tagged.json
+"$VENV/bin/python" ../scripts/ch3_rl_to_evalinput.py \
+    ../sequence_labelling/models/ch3/${NAME}/${DS}/dev_tagged.json data/score/${NAME}-${DS}.json
+"$VENV/bin/python" src/evaluation/classifier.py --config config/fcr-valid-deberta-v3-xsmall.json \
+    --model_name ${EVALUATOR} --do_train false --do_evaluation false --do_test false \
+    --do_inference true --infer_data_path data/score/${NAME}-${DS}.json --output_name score-${NAME}-${DS}
+"""
+inputs = ["evaluation/config/fcr-valid-deberta-v3-xsmall.json"]
+outputs = ["evaluation/output/classifier/"]
+[jobs.eval_score_seqtag.env]
+DS = "fcr"
+NAME = "bert-base"
+EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
+[jobs.eval_score_seqtag.slurm]
+time = "1:00:00"
+
