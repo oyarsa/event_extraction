@@ -64,7 +64,8 @@ FINISHED = {"completed", "failed", "cancelled", "timeout"}
 # measure: a small probe write every poll, and `du` of the scratch root every DU_EVERY
 # against an assumed QUOTA_GB. No submissions while either check fails.
 SCRATCH = "/scratch/users/$USER"
-QUOTA_GB = 200
+# Probably ~190 GB: 153 GB used after freeing ~36 GB when it filled on 2026-11-27.
+QUOTA_GB = 190
 MARGIN_GB = 25
 DU_EVERY = timedelta(minutes=30)
 SACCT_STATES = {
