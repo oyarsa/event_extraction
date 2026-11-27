@@ -1,0 +1,39 @@
+# KL coefficients follow the thesis appendix (FCR 0.4, FinCausal 0.05, SCITE 0.2).
+seed: 0
+num_epochs: 1
+eval_batches: 100
+
+train_file: ../data/genqa_joint/train.json
+eval_file: ../data/genqa_joint/dev.json
+max_train_samples: null
+max_eval_samples: null
+
+reward_model: ../evaluation/output/classifier/fcr-deberta-v3-xsmall-weak-f-alt_top_0.75-r-0.3-second/
+reward_type: valid
+max_reward_seq_length: 400
+
+extraction_model: output/ch3/sft/fcr
+max_generation_length: 128
+
+output_dir: output/ch3/rl
+run_name: fcr_weak_0.3
+log_with: null
+
+# Batch sizes need to be lower for models larger than T5-Base
+reward_batch_size: 16
+ppo_batch_size: 16
+ppo_minibatch_size: 16
+
+# PPO parameters
+kl_penalty: kl
+adaptive_kl_ctrl: true
+init_kl_coef: 0.4
+use_reward_scaling: false
+use_reward_norm: false
+
+# Greedy decoding
+generation_top_k: null
+generation_top_p: null
+degeneration_penalty: null
+generation_do_sample: true
+generation_num_beams: 2

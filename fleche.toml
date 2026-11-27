@@ -1,0 +1,136 @@
+# Chapter 3 re-runs (thesis corrections). Separate project name so this workspace and
+# venv on the cluster don't collide with the main checkout's.
+[project]
+name = "event_extraction-ch3"
+
+[remote]
+host = "create"
+base_path = "/scratch/users/${SSH_USER}/fleche"
+
+[env]
+HF_HOME = "/scratch/prj/inf_llmcache/hf_cache/"
+UV_CACHE_DIR = "/scratch/users/${SSH_USER}/uv_cache/"
+VENV = "/scratch/users/${SSH_USER}/fleche/${PROJECT}/venv-py312"
+PYTHONUNBUFFERED = "1"
+TOKENIZERS_PARALLELISM = "false"
+
+# A100s, as in 2024, so the 2024 batch sizes fit. Short, restartable jobs go to
+# interruptible_gpu; SFT and RL go to gpu (2-day limit, not preempted).
+[slurm]
+partition = "interruptible_gpu"
+gpus = 1
+cpus = 8
+memory = "32G"
+constraint = "a100"
+exclude = "erc-hpc-comp054"
+
+# The 2024 environment: requirements-linux.txt at b667760 (Python 3.12, torch 2.3.1,
+# transformers 4.41.2, trl 0.9.4), plus pytorch-crf for sequence_labelling.
+[jobs.setup]
+exec = true
+command = "bash scripts/ch3_setup_env.sh"
+
+[jobs.cuda_check]
+command = """
+"$VENV/bin/python" -c 'import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))'
+"""
+[jobs.cuda_check.slurm]
+time = "0:10:00"
+memory = "4G"
+
+# Evaluators. EVAL_ARGS adds overrides, e.g. "--prompt GOLD --output_name ...".
+[jobs.eval]
+command = """
+cd evaluation
+"$VENV/bin/python" src/evaluation/classifier.py --config config/fcr-valid-deberta-v3-xsmall.json ${EVAL_ARGS}
+"""
+outputs = ["evaluation/output/classifier/"]
+[jobs.eval.env]
+EVAL_ARGS = ""
+[jobs.eval.slurm]
+time = "12:00:00"
+
+# Weak-to-strong evaluator (both stages). RATIO in {0.3, 0.5, 0.8}.
+[jobs.eval_weak]
+command = """
+cd evaluation
+source "$VENV/bin/activate"
+bash scripts/run-weak-eval-combined.sh ${RATIO} alt_top_0.75
+"""
+outputs = ["evaluation/output/classifier/", "evaluation/data/weak/"]
+[jobs.eval_weak.env]
+RATIO = "0.5"
+[jobs.eval_weak.slurm]
+time = "16:00:00"
+
+# Learning curve point: Full evaluator trained on the first N items of the
+# weakly-labelled training file (hand-labelled first), tested on the full test set.
+[jobs.eval_curve]
+command = """
+cd evaluation
+"$VENV/bin/python" src/evaluation/classifier.py --config config/fcr-valid-deberta-v3-xsmall.json \
+    --train_data_path data/training/weakly.tagged.json --max_train_samples ${N} \
+    --do_inference false --output_name fcr-deberta-v3-xsmall-curve-${N}
+"""
+outputs = ["evaluation/output/classifier/"]
+[jobs.eval_curve.env]
+N = "1000"
+[jobs.eval_curve.slurm]
+time = "12:00:00"
+
+# SFT. DS in {fcr, fincausal, scite}.
+[jobs.sft]
+command = """
+cd self_critique
+"$VENV/bin/python" self_critique/minimal/seq2seq.py --config config/ch3/sft_${DS}.json
+"""
+outputs = ["self_critique/output/ch3/sft/"]
+[jobs.sft.env]
+DS = "fcr"
+[jobs.sft.slurm]
+partition = "gpu"
+time = "24:00:00"
+
+# RL. RUN in {fcr, fincausal, scite, fcr_weak_0.3, fcr_weak_0.5, fcr_weak_0.8}.
+[jobs.rl]
+command = """
+cd self_critique
+"$VENV/bin/python" self_critique/rl/extract_train.py --config config/ch3/rl_${RUN}.yaml
+"""
+outputs = ["self_critique/output/ch3/rl/"]
+[jobs.rl.env]
+RUN = "fcr"
+[jobs.rl.slurm]
+partition = "gpu"
+time = "36:00:00"
+
+# Sequence-tagging baseline (config/bert_nocrf.fish: bert-base-cased, lr 3e-5, batch 32,
+# 4 epochs, no CRF). DS in {fcr, fincausal, scite}. Predicts on dev (and test for FCR).
+# Also the FCR-Baseline: Yang et al. (2022) extract cause/effect as BIO tagging, and
+# SpanBERT-large is their best extractor. For that, set
+#   LM=SpanBERT/spanbert-large-cased TOK=bert-large-cased NAME=spanbert-large
+# (the SpanBERT checkpoint has no tokenizer config; bert-large-cased has its vocab).
+[jobs.seqtag]
+command = """
+cd sequence_labelling
+data=../data/sequence_labelling/${DS}
+out=models/ch3/${NAME}/${DS}
+mkdir -p "$out"
+"$VENV/bin/python" train.py "$data/train.txt" "$data/dev.txt" 0 1 ${LM} --tokenizer_name ${TOK} \
+    --separator " " --device cuda --save_path "$out" --fine_tune --run-name "ch3-${NAME}-${DS}" \
+    --logfile "$out/train.log" --lr 3e-5 --batch_size 32 --epochs 4 --no-crf
+for split in dev test; do
+    if [ -f "$data/$split.txt" ]; then
+        "$VENV/bin/python" predict.py "$data/$split.txt" "$out" 0 1 ${TOK} \
+            --batch_size 32 --output_path "$out" --output_name "$split.conllu" --device cuda
+    fi
+done
+"""
+outputs = ["sequence_labelling/models/ch3/"]
+[jobs.seqtag.env]
+DS = "fcr"
+LM = "bert-base-cased"
+TOK = "bert-base-cased"
+NAME = "bert-base"
+[jobs.seqtag.slurm]
+time = "8:00:00"

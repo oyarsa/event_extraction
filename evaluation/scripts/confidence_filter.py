@@ -46,7 +46,8 @@ FILTERS = {
 }
 
 
-def main(input_file: TextIO, output_file: TextIO, filter: str) -> None:
+def main(input_file: TextIO, output_file: TextIO, filter: str, seed: int) -> None:
+    random.seed(seed)
     data = json.load(input_file)
     filtered_data = FILTERS[filter](data)
     json.dump(filtered_data, output_file, indent=2)
@@ -73,5 +74,11 @@ if __name__ == "__main__":
         default="average",
         help="Method to filter outputs by confidence level. Default: %(default)s.",
     )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=0,
+        help="Seed for shuffling the filtered output (default: %(default)s)",
+    )
     args = parser.parse_args()
-    main(args.input_file, args.output_file, args.filter)
+    main(args.input_file, args.output_file, args.filter, args.seed)

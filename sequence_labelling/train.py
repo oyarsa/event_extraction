@@ -160,7 +160,7 @@ def main(args: argparse.Namespace) -> None:
         args.batch_size,
         args.tokens_column,
         args.predict_column,
-        args.lang_model_name,
+        args.tokenizer_name or args.lang_model_name,
         args.max_len,
         args.separator,
         args.pad_label,
@@ -276,6 +276,14 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--lr", type=float, help="Optimiser learning rate", default=2e-4
+    )
+    parser.add_argument(
+        "--tokenizer_name",
+        type=str,
+        default=None,
+        help="Tokenizer to use if different from the language model. E.g. SpanBERT"
+        " checkpoints ship only a vocab file, so AutoTokenizer would lowercase the"
+        " input; use bert-large-cased (same vocabulary) instead.",
     )
     parser.add_argument(
         "--log-all",

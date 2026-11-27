@@ -28,6 +28,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, TypedDict, assert_never, cast
 
+import numpy as np
 import simple_parsing
 import torch
 from sentence_transformers import SentenceTransformer
@@ -287,6 +288,21 @@ def text_encode(
     )
 
 
+def scalar_stats(stats: Mapping[str, Any]) -> dict[str, float]:
+    """Keep the scalar entries of TRL's PPO step stats, as plain floats."""
+    out: dict[str, float] = {}
+    for key, val in stats.items():
+        if isinstance(val, torch.Tensor):
+            val = val.detach().float().cpu().numpy()
+        if isinstance(val, np.ndarray):
+            if val.size != 1:
+                continue
+            val = val.item()
+        if isinstance(val, int | float | np.number):
+            out[key] = float(val)
+    return out
+
+
 def log_tensorboard(
     writer: SummaryWriter,
     eval_output: list[dict[str, Any]],
@@ -353,6 +369,8 @@ def train_extract(
     device = ppo_trainer.accelerator.device
     logger.info(f"Training on {device}")
     tb_writer = SummaryWriter(log_dir=output_dir / "tb")
+    # One JSON line per PPO step, for training-dynamics and reward-hacking analysis.
+    stats_file = (output_dir / "train_stats.jsonl").open("w")
 
     if isinstance(evaluator, RewardEvaluator):
         evaluator.set_device(device)
@@ -403,10 +421,34 @@ def train_extract(
                 id2label=id2label,
             )
 
-            stats = ppo_trainer.step(query_tensors, response_tensors, rewards)
+            # TRL warns (and skips the minibatch) when the policy ratio exceeds its
+            # threshold. Record how often that happens instead of discarding it.
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                stats = ppo_trainer.step(query_tensors, response_tensors, rewards)
+            n_skipped = sum("Skipping batch" in str(w.message) for w in caught)
             stats["metrics/reward_ratio"] = sum(
                 label == true_class for label in labels
             ) / len(labels)
+
+            reward_values = torch.stack([r.float().cpu() for r in rewards])
+            response_lengths = [
+                int((r != extract.tokenizer.pad_token_id).sum()) for r in response_tensors
+            ]
+            stats_file.write(
+                json.dumps({
+                    "epoch": epoch,
+                    "batch": batch_idx,
+                    "reward_mean": float(reward_values.mean()),
+                    "reward_std": float(reward_values.std()),
+                    "reward_ratio": stats["metrics/reward_ratio"],
+                    "response_len_mean": float(np.mean(response_lengths)),
+                    "skipped_minibatches": n_skipped,
+                    **scalar_stats(stats),
+                })
+                + "\n"
+            )
+            stats_file.flush()
             log_batch = {
                 "query": query_tensors,
                 "response": response_tensors,
@@ -488,6 +530,7 @@ def train_extract(
                 log_label_distribution(ref_result, desc="Reference")
             log_label_distribution(eval_result, desc=desc)
 
+    stats_file.close()
     logger.info(
         "Finished training. Best model at %s with ratio %f.",
         output_dir / "best",

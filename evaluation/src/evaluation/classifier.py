@@ -88,6 +88,10 @@ class Config:
     early_stopping_patience: int
     # Number of samples to use from data
     max_samples: int | None = None
+    # Number of samples to use from the training data only. Unlike `max_samples`, it
+    # does not truncate the evaluation, test or inference data. Used for the
+    # learning curve, so every point is measured on the same full test set.
+    max_train_samples: int | None = None
     # Path to the directory where the output will be saved
     output_path: Path = Path("output")
     # Random seed for reproducibility
@@ -662,7 +666,9 @@ def run_training(
     label_config: LabelConfig,
 ) -> PreTrainedModel:
     logger.info(">>>> TRAINING <<<<")
-    train_data = load_json(config.train_data_path, config.max_samples)
+    train_data = load_json(
+        config.train_data_path, config.max_train_samples or config.max_samples
+    )
     train_loader = preprocess_data(
         train_data,
         tokenizer,

@@ -1,0 +1,6 @@
+# Separate environment from the main project (flair pins its own torch).
+flair==0.13.1
+torch==2.3.0
+numpy<2
+h5py
+scikit-learn
