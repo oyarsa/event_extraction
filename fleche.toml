@@ -184,6 +184,28 @@ EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
 [jobs.eval_score.slurm]
 time = "1:00:00"
 
+# NTUNLPL (FinCausal 2020 Task 2 winner) baseline, see baselines/fincausal/.
+# Setup runs on the login node: their code at a pinned commit, a Python 3.8 venv,
+# Stanza and bert-base-cased, and the CV/final splits.
+[jobs.ntunlpl_setup]
+exec = true
+command = """
+bash baselines/fincausal/setup_ntunlpl.sh
+"$VENV/bin/python" baselines/fincausal/make_splits.py data/fincausal/raw/2020 baselines/fincausal/splits
+"""
+
+# One split: SPLIT in cv0..cv4 (5-fold self-evaluation) or final (train Practice,
+# predict Trial = our dev).
+[jobs.ntunlpl]
+command = """
+bash baselines/fincausal/run_ntunlpl.sh ${SPLIT}
+"""
+outputs = ["baselines/fincausal/runs/"]
+[jobs.ntunlpl.env]
+SPLIT = "cv0"
+[jobs.ntunlpl.slurm]
+time = "2:00:00"
+
 # Investigation: predict DS dev with the seq-tag model trained on MODEL_DS
 # (cross-dataset), e.g. to test whether 2024's FinCausal seq-tag row came from the
 # FCR model.
