@@ -186,6 +186,33 @@ EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
 [jobs.eval_score.slurm]
 time = "1:00:00"
 
+# Score any per-item file with input/gold/output (or context/answer/output) keys with
+# the Full evaluator. SRC is relative to the workspace root; NAME names the output.
+# Used for the standalone SFT outputs (paired tests use them) and the SCITE baseline.
+[jobs.eval_score_file]
+command = """
+cd evaluation
+"$VENV/bin/python" ../scripts/ch3_rl_to_evalinput.py ../${SRC} data/score/${NAME}.json
+"$VENV/bin/python" src/evaluation/classifier.py --config config/fcr-valid-deberta-v3-xsmall.json \\
+    --model_name ${EVALUATOR} --do_train false --do_evaluation false --do_test false \\
+    --do_inference true --infer_data_path data/score/${NAME}.json --output_name score-${NAME}
+"""
+inputs = [
+    "evaluation/config/fcr-valid-deberta-v3-xsmall.json",
+    "baselines/scite/out_ours/scite_baseline_seed6.json",
+    "baselines/scite/out_ours/scite_baseline_seed66.json",
+    "baselines/scite/out_ours/scite_baseline_seed666.json",
+    "baselines/scite/out_ours/scite_baseline_seed6666.json",
+    "baselines/scite/out_ours/scite_baseline_seed66666.json",
+]
+outputs = ["evaluation/output/classifier/"]
+[jobs.eval_score_file.env]
+SRC = "self_critique/output/ch3/sft/fcr/evaluation_output.json"
+NAME = "sft-fcr"
+EVALUATOR = "output/classifier/fcr-deberta-v3-xsmall-combined"
+[jobs.eval_score_file.slurm]
+time = "1:00:00"
+
 # NTUNLPL (FinCausal 2020 Task 2 winner) baseline, see baselines/fincausal/.
 # Setup runs on the login node: their code at a pinned commit, a Python 3.8 venv,
 # Stanza and bert-base-cased, and the CV/final splits.
