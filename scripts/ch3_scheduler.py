@@ -56,20 +56,40 @@ def sh(cmd: list[str], timeout: int = 180) -> str:
     return out.stdout
 
 
-def partition_counts() -> dict[str, int]:
-    """Jobs of this user per partition, queued and running, from squeue."""
-    out = sh(["fleche", "exec", "--no-sync", "squeue -u $USER -h -o '%P'"])
-    counts = dict.fromkeys(LIMITS, 0)
+def squeue_jobs() -> list[tuple[str, str, str]]:
+    """(slurm id, job name, partition) of this user's queued and running jobs."""
+    out = sh(["fleche", "exec", "--no-sync", "squeue -u $USER -h -o '%i|%j|%P'"])
+    jobs = []
     for line in out.splitlines():
-        part = line.strip()
+        parts = line.strip().split("|")
+        if len(parts) == 3 and parts[0].isdigit():
+            jobs.append((parts[0], parts[1], parts[2]))
+    return jobs
+
+
+def cancel_duplicates(jobs: list[tuple[str, str, str]], tracked: dict[str, str]) -> None:
+    """Cancel Slurm jobs that share a tracked fleche job's name but not its Slurm ID.
+
+    A slow SSH call during `fleche run` can make fleche retry sbatch, leaving an
+    untracked copy that would write to the same output directory.
+    """
+    for slurm_id, name, _ in jobs:
+        if name in tracked and tracked[name] and slurm_id != tracked[name]:
+            sh(["fleche", "exec", "--no-sync", f"scancel {slurm_id}"])
+            log(f"CANCELLED duplicate Slurm job {slurm_id} of {name}")
+
+
+def partition_counts(jobs: list[tuple[str, str, str]]) -> dict[str, int]:
+    counts = dict.fromkeys(LIMITS, 0)
+    for _, _, part in jobs:
         if part in counts:
             counts[part] += 1
     return counts
 
 
-def fleche_statuses() -> dict[str, str]:
+def fleche_jobs() -> dict[str, dict]:
     data = json.loads(sh(["fleche", "status", "--json", "-n", "200"]))
-    return {j["id"]: j["status"] for j in data}
+    return {j["id"]: j for j in data}
 
 
 def submit(task: dict, partition: str, commit: str) -> str:
@@ -97,9 +117,10 @@ def main() -> None:
 
     while True:
         tasks = json.loads(tasks_path.read_text())
-        statuses = fleche_statuses()
+        fjobs = fleche_jobs()
         for name, info in state.items():
-            info["status"] = statuses.get(info["job_id"], info.get("status", "?"))
+            job = fjobs.get(info["job_id"], {})
+            info["status"] = job.get("status", info.get("status", "?"))
 
         newly_done = [
             n for n, i in state.items() if i["status"] in FINISHED and not i.get("seen")
@@ -111,7 +132,14 @@ def main() -> None:
             state_path.write_text(json.dumps(state, indent=2))
             return
 
-        counts = partition_counts()
+        jobs = squeue_jobs()
+        tracked = {
+            i["job_id"]: str(fjobs.get(i["job_id"], {}).get("slurm_id") or "")
+            for i in state.values()
+        }
+        cancel_duplicates(jobs, tracked)
+        jobs = [j for j in jobs if not (j[1] in tracked and tracked[j[1]] and j[0] != tracked[j[1]])]
+        counts = partition_counts(jobs)
         done = {n for n, i in state.items() if i["status"] == "completed"}
         for task in tasks:
             name = task["name"]
