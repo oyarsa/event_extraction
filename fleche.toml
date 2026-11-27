@@ -108,11 +108,12 @@ time = "12:00:00"
 [jobs.sft]
 command = """
 cd self_critique
-"$VENV/bin/python" self_critique/minimal/seq2seq.py --config config/ch3/sft_${DS}.json
+"$VENV/bin/python" self_critique/minimal/seq2seq.py --config config/ch3/sft_${DS}.json ${SFT_ARGS}
 """
 outputs = ["self_critique/output/ch3/sft/"]
 [jobs.sft.env]
 DS = "fcr"
+SFT_ARGS = ""
 [jobs.sft.slurm]
 partition = "gpu"
 time = "24:00:00"
