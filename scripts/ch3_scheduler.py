@@ -105,6 +105,33 @@ def sacct_status(slurm_id: str) -> str | None:
     return None
 
 
+def pending_ids() -> set[str]:
+    return set(remote("squeue -u $USER -h -t PD -o '%i'").split())
+
+
+def migrate_one(tasks: list[dict], state: dict, counts: dict[str, int]) -> str | None:
+    """Move one still-pending job to a more preferred partition with a free slot.
+
+    Cancels the pending copy and drops it from the state, so the normal submission
+    loop resubmits it (to the first free preferred partition) on the next poll.
+    Running jobs are never touched.
+    """
+    pending = pending_ids()
+    for task in tasks:
+        info = state.get(task["name"])
+        if not info or info.get("slurm_id") not in pending:
+            continue
+        prefs = task["partitions"]
+        if info["partition"] not in prefs:
+            continue
+        better = prefs[: prefs.index(info["partition"])]
+        if any(counts[p] < LIMITS[p] for p in better):
+            scancel(info["slurm_id"])
+            del state[task["name"]]
+            return f"{task['name']} (was pending on {info['partition']})"
+    return None
+
+
 def scancel(slurm_id: str) -> None:
     remote(f"scancel {slurm_id}")
 
@@ -274,6 +301,12 @@ def main() -> None:
                 save()
                 time.sleep(10)
                 counts = counts_of(cancel_duplicates(state, squeue_jobs()))
+
+        if moved := migrate_one(tasks, state, counts):
+            save()
+            log(f"MIGRATING {moved}: cancelled, resubmitting next poll")
+            time.sleep(10)
+            counts = counts_of(cancel_duplicates(state, squeue_jobs()))
 
         remaining = [
             t["name"] for t in tasks if t["name"] not in state and not t.get("hold")
