@@ -4,7 +4,9 @@
 - cv0..cv4: 5-fold cross-validation over Trial + Practice (1,750 items), as in the
   paper's self-evaluation (Kao et al. 2020, Table 1). Items that share a text section
   (indices like 0001.00005.1 / .2) stay in the same fold, so no text appears in both
-  train and test. Folds are seeded; the paper's exact folds are unknown.
+  train and test. Practice indices get a "1" prefix in these splits because Trial and
+  Practice reuse index values for different texts (see main). Folds are seeded; the
+  paper's exact folds are unknown.
 - final: train on Practice (our train split), test on Trial (our dev split), which is
   how every other model in the chapter is evaluated.
 
@@ -53,7 +55,14 @@ def main(raw: Path, out: Path) -> None:
     header2, practice = read_lines(raw / "train.csv")  # Practice (1,109) = our train
     assert header == header2, (header, header2)
 
-    rows = trial + practice
+    # Trial and Practice reuse 46 index values for different texts. The official
+    # scorer pools items sharing a root index (0001.00005.1, .2, ...) as relations of one
+    # text, so mixing the two sets in a fold pairs labels across different texts (it
+    # crashed on a length mismatch in one fold, and could silently mis-score others).
+    # Prefix Practice indices with "1" (0001.00005.1 -> 10001.00005.1) to keep them
+    # distinct; the format (dot count) is unchanged.
+    practice_cv = ["1" + r.lstrip() for r in practice]
+    rows = trial + practice_cv
     groups = sorted({group_of(r) for r in rows})
     random.Random(SEED).shuffle(groups)
     fold_of = {g: i % N_FOLDS for i, g in enumerate(groups)}
