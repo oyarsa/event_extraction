@@ -264,6 +264,7 @@ def main() -> None:
 
         counts = counts_of(cancel_duplicates(state, jobs))
         done = {n for n, i in state.items() if i["status"] == "completed"}
+        submitted = False
         for task in tasks:
             name = task["name"]
             if name in state or task.get("hold"):
@@ -288,6 +289,7 @@ def main() -> None:
                 state[name] = orphan
                 log(f"ADOPTED {name}: {orphan['job_id']} (Slurm {orphan['slurm_id']})")
             save()
+            submitted = True
             # Recount from squeue after every submission and never stay over a limit.
             counts = counts_of(cancel_duplicates(state, squeue_jobs()))
             part = state[name]["partition"]
@@ -302,7 +304,9 @@ def main() -> None:
                 time.sleep(10)
                 counts = counts_of(cancel_duplicates(state, squeue_jobs()))
 
-        if moved := migrate_one(tasks, state, counts):
+        # squeue can lag a fresh submission, so its count may still look free:
+        # only migrate on polls that submitted nothing.
+        if not submitted and (moved := migrate_one(tasks, state, counts)):
             save()
             log(f"MIGRATING {moved}: cancelled, resubmitting next poll")
             time.sleep(10)
