@@ -43,6 +43,15 @@ command = """
 cd evaluation
 "$VENV/bin/python" src/evaluation/classifier.py --config config/fcr-valid-deberta-v3-xsmall.json ${EVAL_ARGS}
 """
+# evaluation/.gitignore ignores *.json and re-includes these with "!" rules, which
+# fleche's sync doesn't honour, so they're copied explicitly.
+inputs = [
+    "evaluation/config/fcr-valid-deberta-v3-xsmall.json",
+    "evaluation/data/training/all_labelled.tagged.json",
+    "evaluation/data/training/weakly.tagged.json",
+    "evaluation/data/evaluation/all_labelled.tagged.json",
+    "evaluation/data/prediction/all_labelled.tagged.json",
+]
 outputs = ["evaluation/output/classifier/"]
 [jobs.eval.env]
 EVAL_ARGS = ""
@@ -56,6 +65,15 @@ cd evaluation
 source "$VENV/bin/activate"
 bash scripts/run-weak-eval-combined.sh ${RATIO} alt_top_0.75
 """
+# evaluation/.gitignore ignores *.json and re-includes these with "!" rules, which
+# fleche's sync doesn't honour, so they're copied explicitly.
+inputs = [
+    "evaluation/config/fcr-valid-deberta-v3-xsmall.json",
+    "evaluation/data/training/all_labelled.tagged.json",
+    "evaluation/data/training/weakly.tagged.json",
+    "evaluation/data/evaluation/all_labelled.tagged.json",
+    "evaluation/data/prediction/all_labelled.tagged.json",
+]
 outputs = ["evaluation/output/classifier/", "evaluation/data/weak/"]
 [jobs.eval_weak.env]
 RATIO = "0.5"
@@ -71,6 +89,15 @@ cd evaluation
     --train_data_path data/training/weakly.tagged.json --max_train_samples ${N} \
     --do_inference false --output_name fcr-deberta-v3-xsmall-curve-${N}
 """
+# evaluation/.gitignore ignores *.json and re-includes these with "!" rules, which
+# fleche's sync doesn't honour, so they're copied explicitly.
+inputs = [
+    "evaluation/config/fcr-valid-deberta-v3-xsmall.json",
+    "evaluation/data/training/all_labelled.tagged.json",
+    "evaluation/data/training/weakly.tagged.json",
+    "evaluation/data/evaluation/all_labelled.tagged.json",
+    "evaluation/data/prediction/all_labelled.tagged.json",
+]
 outputs = ["evaluation/output/classifier/"]
 [jobs.eval_curve.env]
 N = "1000"
