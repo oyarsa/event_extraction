@@ -31,8 +31,10 @@ def rl(ds):
 
 
 def weak(r):
-    return (f"{O}/rl/fcr_weak_{r}/mini_eval_result_0.800.json"
-            f":{C}/score-fcr_weak_{r}/inference_results.json")
+    # 0.3 crashed and 0.5 died in its final eval, so their reported outputs are the best
+    # step's (800) dev outputs; 0.8 finished normally (final eval of the best model).
+    f = "eval_result.json" if r == "0.8" else "mini_eval_result_0.800.json"
+    return f"{O}/rl/fcr_weak_{r}/{f}:{C}/score-fcr_weak_{r}/inference_results.json"
 
 
 def seqtag(ds, name="bert-base"):
