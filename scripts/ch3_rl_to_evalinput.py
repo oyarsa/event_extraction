@@ -20,13 +20,13 @@ src, dst = map(Path, sys.argv[1:3])
 rows = json.loads(src.read_text())
 out = [
     {
-        "id": r["id"],
+        "id": r.get("id", str(i)),  # seq2seq.py's SFT outputs have no id
         "input": r.get("context", r.get("input")),
         "gold": r.get("answer", r.get("gold")),
         "output": r["output"],
         "valid": False,
     }
-    for r in rows
+    for i, r in enumerate(rows)
 ]
 dst.parent.mkdir(parents=True, exist_ok=True)
 dst.write_text(json.dumps(out))
