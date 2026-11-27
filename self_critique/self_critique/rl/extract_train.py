@@ -1189,7 +1189,12 @@ def main() -> None:
             id2label=id2label,
             generation_kwargs=generation_kwargs,
         )
-        save_model(extract.model, extract.tokenizer, output_dir)
+        # train_extract returns the best model, which it already saved to
+        # output_dir/best. Saving it again here only duplicated ~3 GB per run.
+        if (output_dir / "best").exists():
+            logger.info("Final model = %s (not saved twice).", output_dir / "best")
+        else:
+            save_model(extract.model, extract.tokenizer, output_dir)
 
     if eval_dataset is not None and args.do_eval:
         device = device or get_device()

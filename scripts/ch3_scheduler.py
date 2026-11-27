@@ -57,6 +57,16 @@ CONSTRAINTS_SMALL = {
     "he_gpu": "a100",
 }
 FINISHED = {"completed", "failed", "cancelled", "timeout"}
+
+# Scratch quota guard. On 2026-11-27 14:15 our scratch hit its quota and every job of
+# ours died with exit 1 and no traceback (writes, including stderr, failed). The quota
+# isn't readable on CREATE (no CephFS quota xattrs; df shows the whole filesystem), so
+# measure: a small probe write every poll, and `du` of the scratch root every DU_EVERY
+# against an assumed QUOTA_GB. No submissions while either check fails.
+SCRATCH = "/scratch/users/$USER"
+QUOTA_GB = 200
+MARGIN_GB = 25
+DU_EVERY = timedelta(minutes=30)
 SACCT_STATES = {
     "COMPLETED": "completed",
     "FAILED": "failed",
@@ -80,6 +90,35 @@ def sh(cmd: list[str], timeout: int = 180) -> str:
     if out.returncode != 0:
         raise RuntimeError(f"{' '.join(cmd)} failed:\n{out.stdout}\n{out.stderr}")
     return out.stdout
+
+
+_last_du: dict[str, object] = {"when": None, "gb": None}
+
+
+def disk_ok() -> tuple[bool, str]:
+    """Probe-write to scratch; every DU_EVERY also measure total usage."""
+    probe = f"{SCRATCH}/.ch3_probe"
+    try:
+        out = remote(
+            f"dd if=/dev/zero of={probe} bs=1M count=16 status=none && rm -f {probe}"
+            " && echo PROBE_OK || { rm -f " + probe + "; echo PROBE_FAIL; }"
+        )
+    except (RuntimeError, subprocess.TimeoutExpired) as exc:
+        return False, f"probe error: {str(exc).splitlines()[-1] if str(exc) else exc}"
+    if "PROBE_OK" not in out:
+        return False, "probe write failed (quota full?)"
+    now = datetime.now()
+    if _last_du["when"] is None or now - _last_du["when"] > DU_EVERY:
+        try:
+            out = remote(f"du -s --block-size=1G {SCRATCH}/ | cut -f1", timeout=420)
+            _last_du.update(when=now, gb=int(out.strip().splitlines()[-1]))
+        except (RuntimeError, subprocess.TimeoutExpired, ValueError) as exc:
+            log(f"DISK du failed ({exc}); relying on the probe")
+            _last_du.update(when=now)
+    gb = _last_du["gb"]
+    if gb is not None and gb > QUOTA_GB - MARGIN_GB:
+        return False, f"scratch at {gb} GB (limit {QUOTA_GB} - margin {MARGIN_GB})"
+    return True, f"scratch {gb} GB" if gb is not None else "probe ok"
 
 
 def remote(command: str, timeout: int = 180) -> str:
@@ -265,7 +304,10 @@ def main() -> None:
         counts = counts_of(cancel_duplicates(state, jobs))
         done = {n for n, i in state.items() if i["status"] == "completed"}
         submitted = False
-        for task in tasks:
+        ok, why = disk_ok()
+        if not ok:
+            log(f"DISK: not submitting: {why}")
+        for task in tasks if ok else []:
             name = task["name"]
             if name in state or task.get("hold"):
                 continue
@@ -306,7 +348,7 @@ def main() -> None:
 
         # squeue can lag a fresh submission, so its count may still look free:
         # only migrate on polls that submitted nothing.
-        if not submitted and (moved := migrate_one(tasks, state, counts)):
+        if ok and not submitted and (moved := migrate_one(tasks, state, counts)):
             save()
             log(f"MIGRATING {moved}: cancelled, resubmitting next poll")
             time.sleep(10)
