@@ -22,7 +22,6 @@ gpus = 1
 cpus = 8
 memory = "32G"
 constraint = "a100"
-exclude = "erc-hpc-comp054"
 
 # The 2024 environment: requirements-linux.txt at b667760 (Python 3.12, torch 2.3.1,
 # transformers 4.41.2, trl 0.9.4), plus pytorch-crf for sequence_labelling.
