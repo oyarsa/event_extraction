@@ -82,7 +82,9 @@ PAIRS += [
 ]
 
 SFT_Q25 = f"{O}/sft/scite-q25/evaluation_output.json:{C}/score-sft-scite-q25/inference_results.json"
-RL_Q25 = f"{O}/rl/scite-q25/eval_result.json"
+# scite-q25-sel, not scite-q25: the first run had 16 batches/epoch < eval_batches 20,
+# so best-model selection never ran and its final eval is the SFT model.
+RL_Q25 = f"{O}/rl/scite-q25-sel/eval_result.json"
 HEADROOM = [("scite", "25% RL", RL_Q25, "25% SFT", SFT_Q25)]
 for name, spec in (("25% SFT", SFT_Q25), ("25% RL", RL_Q25)):
     HEADROOM += [
