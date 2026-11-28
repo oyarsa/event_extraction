@@ -7,7 +7,11 @@ randomisation via scripts/ch3_paired_tests.py (10,000 shuffles, two-sided, seed 
 Holm correction over all (pair, metric) tests in the report. Pairs whose input files
 don't exist yet are listed as pending.
 
-Usage (workspace root): ch3_run_paired_tests.py OUT_MD [--shuffles N]
+--family headroom runs the SCITE headroom analysis instead (SFT and RL trained on 25% of
+the SCITE training set, scripts/ch3_scite_subset.py), as its own Holm family so the main
+report's corrections are unchanged.
+
+Usage (workspace root): ch3_run_paired_tests.py OUT_MD [--shuffles N] [--family F]
 """
 
 import argparse
@@ -77,6 +81,21 @@ PAIRS += [
     ("fincausal", "SFT", sft("fincausal"), "NTUNLPL", ntunlpl()),
 ]
 
+SFT_Q25 = f"{O}/sft/scite-q25/evaluation_output.json:{C}/score-sft-scite-q25/inference_results.json"
+RL_Q25 = f"{O}/rl/scite-q25/eval_result.json"
+HEADROOM = [("scite", "25% RL", RL_Q25, "25% SFT", SFT_Q25)]
+for name, spec in (("25% SFT", SFT_Q25), ("25% RL", RL_Q25)):
+    HEADROOM += [
+        ("scite", name, spec, "SFT", sft("scite")),
+        ("scite", name, spec, "RL", rl("scite")),
+        ("scite", name, spec, "Seq-tag", seqtag("scite")),
+    ]
+    HEADROOM += [
+        ("scite", name, spec, f"SCITE-Baseline s{seed}", scite_base(seed))
+        for seed in ("6", "66", "666", "6666", "66666")
+    ]
+FAMILIES = {"main": PAIRS, "headroom": HEADROOM}
+
 
 def exists(spec: str) -> bool:
     return all((ROOT / p).exists() for p in spec.split(":"))
@@ -96,9 +115,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path)
     ap.add_argument("--shuffles", type=int, default=10_000)
+    ap.add_argument("--family", choices=FAMILIES, default="main")
     args = ap.parse_args()
     done, pending = [], []
-    for ds, na, sa, nb, sb in PAIRS:
+    for ds, na, sa, nb, sb in FAMILIES[args.family]:
         if not (exists(sa) and exists(sb)):
             pending.append((ds, na, nb))
             continue
@@ -119,7 +139,8 @@ def main() -> None:
         done[i]["results"][m]["p_holm"] = a
 
     md = [
-        "# Paired significance tests (chapter 3)",
+        "# Paired significance tests (chapter 3)"
+        + ("" if args.family == "main" else f": {args.family} analysis"),
         "",
         f"Approximate randomisation, {args.shuffles:,} shuffles, two-sided, seed 0; Holm",
         f"correction over all {len(flat)} (pair, metric) tests below. Dev sets; each system",
