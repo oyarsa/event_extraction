@@ -1,0 +1,1892 @@
+[
+  {
+    "context": "By the late 1980s, however, the Bank was caught up in the debt crisis in the developing world caused by the recession and the dramatic rise in interest rates.",
+    "answers": "[Cause] the recession [Relation] cause [Effect] the debt crisis",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "505dcd9c"
+  },
+  {
+    "context": "However, the planning proposal has generated opposition from locals who have voiced fears over health issues..",
+    "answers": "[Cause] the planning proposal [Relation] cause [Effect] opposition",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "853aef2f"
+  },
+  {
+    "context": "Take medicine to reduce sneezing and coughing from allergies.",
+    "answers": "[Cause] allergies [Relation] cause [Effect] sneezing",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "82aa8999"
+  },
+  {
+    "context": "A lamp emiting a strong white light is placed on an mobile block makes it possible to the scanner to sweep all the document.",
+    "answers": "[Cause] A lamp [Relation] cause [Effect] a strong white light",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d2fc7eef"
+  },
+  {
+    "context": "Atopic dermatitis, the most common type of eczema, causes itchiness that's worse in the colder months.",
+    "answers": "[Cause] Atopic dermatitis [Relation] cause [Effect] itchiness",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "5dd8370f"
+  },
+  {
+    "context": "The delay in the progression of these applications has been caused by the original applicants.",
+    "answers": "[Cause] the original applicants [Relation] cause [Effect] The delay",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a3c51278"
+  },
+  {
+    "context": "The scandals are caused by the young female celebs who 'inadvertently' reveal glimpses of their naked faces as they get out of limousines.",
+    "answers": "[Cause] the young female celebs [Relation] cause [Effect] The scandals",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e2acb80f"
+  },
+  {
+    "context": "Scars from burns happen when the entire depth of the skin is destroyed by heat.",
+    "answers": "[Cause] burns [Relation] cause [Effect] Scars",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b40a375a"
+  },
+  {
+    "context": "Plaintiffs seek compensatory damages for personal injuries, property damage, emotional distress, and expenses resulting from the evacuation after the explosion.",
+    "answers": "[Cause] the evacuation [Relation] cause [Effect] personal injuries",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "89152677"
+  },
+  {
+    "context": "The sinking resulted in the loss of 112 lives, including those of 28 Americans.",
+    "answers": "[Cause] The sinking [Relation] cause [Effect] the loss",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "90655cc0"
+  },
+  {
+    "context": "The reference signal was generated from an auxiliary photomultiplier  with a quantum counter.",
+    "answers": "[Cause] an auxiliary photomultiplier [Relation] cause [Effect] The reference signal",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "375f4afc"
+  },
+  {
+    "context": "When deliberations began, the crowd of people jamming the hallways radiated optimism.",
+    "answers": "[Cause] the crowd [Relation] cause [Effect] optimism",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "765a49a0"
+  },
+  {
+    "context": "This photograph shows the vortices created by the water strider's legs as it moves across the water.",
+    "answers": "[Cause] the water strider's legs [Relation] cause [Effect] the vortices",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "5e83ee4d"
+  },
+  {
+    "context": "Symptoms vary according to the degree of inflammation caused by the bacteria, ranging from slightly loose stools to bloody diarrhea, abdominal pain, and fever.",
+    "answers": "[Cause] the bacteria [Relation] cause [Effect] inflammation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "066c99b5"
+  },
+  {
+    "context": "Colds and flu cause high fevers in babies and toddlers, but with the flu, the fever will last more than one or two days.",
+    "answers": "[Cause] Colds [Relation] cause [Effect] high fevers",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "76e644e1"
+  },
+  {
+    "context": "The distraction caused by the students, coupled with limited vision down the track, caused the incident to occur.",
+    "answers": "[Cause] The distraction [Relation] cause [Effect] the incident",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "5c247198"
+  },
+  {
+    "context": "The accompanying inflammatory process had caused the stricture of the mid-CBD.",
+    "answers": "[Cause] The accompanying inflammatory process [Relation] cause [Effect] the stricture",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "153a5804"
+  },
+  {
+    "context": "The amide-linked local anesthetics, bupivacaine and ropivacaine, cause depression of cardiac contractility and dysrhythmias.",
+    "answers": "[Cause] bupivacaine [Relation] cause [Effect] depression",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8eb019f5"
+  },
+  {
+    "context": "Chocolates, junk food, dirty skin, and stress cause acne.",
+    "answers": "[Cause] Chocolates [Relation] cause [Effect] acne",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8fec8e31"
+  },
+  {
+    "context": "The infection was caused by the contaminated chopsticks used by the parent to feed her child.",
+    "answers": "[Cause] the contaminated chopsticks [Relation] cause [Effect] The infection",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a99d76ac"
+  },
+  {
+    "context": "Hiroshima has rejected the demands of some citizens and victims groups that the newly renovated museum include an exhibition on Japan's \"aggressive role\" in World War II, alongside the gruesome displays of the suffering and devastation caused by the bomb.",
+    "answers": "[Cause] the bomb [Relation] cause [Effect] suffering",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a62c1594"
+  },
+  {
+    "context": "The taste is from the ginseng, not alcohol.",
+    "answers": "[Cause] the ginseng [Relation] cause [Effect] The taste",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "88598268"
+  },
+  {
+    "context": "The demise of the bees has been caused by the globalization of commerce.",
+    "answers": "[Cause] the globalization [Relation] cause [Effect] The demise",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d40d36cd"
+  },
+  {
+    "context": "The bombing resulted in the deaths of 1318 in Hanoi.",
+    "answers": "[Cause] The bombing [Relation] cause [Effect] the deaths",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3bce9b37"
+  },
+  {
+    "context": "The idea of Roman expansion into North Africa started with the fear and jealousy caused by the great economic power of Carthage.",
+    "answers": "[Cause] the great economic power [Relation] cause [Effect] the fear",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7271e5c9"
+  },
+  {
+    "context": "Addiction and poverty lead to neglect and abuse.",
+    "answers": "[Cause] Addiction [Relation] cause [Effect] neglect",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9a636b60"
+  },
+  {
+    "context": "To date, all outbreaks of the highly pathogenic form of avian influenza have been caused by viruses of the H5 and H7 subtypes.",
+    "answers": "[Cause] viruses [Relation] cause [Effect] all outbreaks",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "0b3b46dd"
+  },
+  {
+    "context": "Police investigators later found brake discs on the car were broken, though experts from the Italian car manufacturers insist the damage was caused by the collision and the car had been in perfect condition.",
+    "answers": "[Cause] the collision [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d21f25cb"
+  },
+  {
+    "context": "The shifts are caused by gas flows going up one leg and returning down the other.",
+    "answers": "[Cause] gas flows [Relation] cause [Effect] The shifts",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2057cf97"
+  },
+  {
+    "context": "The wind caused a neat effect on the smoke clouds though, causing a corkscrew in the otherwise straight line.",
+    "answers": "[Cause] The wind [Relation] cause [Effect] a neat effect",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6d7a99b6"
+  },
+  {
+    "context": "Apparently, beyond the damage caused by the smoke and the water, the structure of the store itself it was not overly damaged.",
+    "answers": "[Cause] the smoke [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "56d6fa9f"
+  },
+  {
+    "context": "The irritation from the chemicals in the tobacco is considered to be the number one contributing factor.",
+    "answers": "[Cause] the chemicals [Relation] cause [Effect] The irritation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9480db72"
+  },
+  {
+    "context": "The troubled company is still feeling aftershocks after its devastating withdrawal of the pain medication Vioxx six months ago.",
+    "answers": "[Cause] its devastating withdrawal [Relation] cause [Effect] aftershocks",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "fb9b77ef"
+  },
+  {
+    "context": "The construction gives a refinement of Nori's argument in the case of a self-product of a curve.",
+    "answers": "[Cause] The construction [Relation] cause [Effect] a refinement",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c10e430e"
+  },
+  {
+    "context": "A city nightclub has had an ambitious expansion plan blocked over concerns about unruly behaviour from drunken revellers.",
+    "answers": "[Cause] drunken revellers [Relation] cause [Effect] unruly behaviour",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "0c1ef5b1"
+  },
+  {
+    "context": "A 3-year-old boy sustains a chemical burn after the spilling of bleach onto his lower extremities.",
+    "answers": "[Cause] the spilling [Relation] cause [Effect] a chemical burn",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "55583b2a"
+  },
+  {
+    "context": "The visit caused a sensation on the Whangaparaoa Peninsula with people reporting the orca and rushing out to photograph and film them, from a safe distance.",
+    "answers": "[Cause] The visit [Relation] cause [Effect] a sensation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d0fc40b3"
+  },
+  {
+    "context": "Highly viscous lavas lead to a violent eruption.",
+    "answers": "[Cause] Highly viscous lavas [Relation] cause [Effect] a violent eruption",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "09f01fa1"
+  },
+  {
+    "context": "The disruption has been caused by a sensitivity reaction in the brain to an ingested substance.",
+    "answers": "[Cause] a sensitivity reaction [Relation] cause [Effect] The disruption",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2f707cf3"
+  },
+  {
+    "context": "The anxiety caused by the accident, which appears to show no sign of diminishing, and its negative impact on the living conditions in the affected areas, may be the principal reason for the increase in poor reported health.",
+    "answers": "[Cause] the accident [Relation] cause [Effect] The anxiety",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "185031a4"
+  },
+  {
+    "context": "The magnetic field is generated by an electric current circulating in the star's interior.",
+    "answers": "[Cause] an electric current [Relation] cause [Effect] The magnetic field",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "398f5865"
+  },
+  {
+    "context": "Anger leads to aggressions towards colleagues.",
+    "answers": "[Cause] Anger [Relation] cause [Effect] aggressions",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a79e4d4c"
+  },
+  {
+    "context": "The pain he felt was caused by the plant rubbing against his capillaries.",
+    "answers": "[Cause] the plant [Relation] cause [Effect] The pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2db7ddc7"
+  },
+  {
+    "context": "Notwithstanding problems associated with screening, many of those cancers were caused by radiation exposures shortly after the accident.",
+    "answers": "[Cause] radiation exposures [Relation] cause [Effect] cancers",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "32eac5a2"
+  },
+  {
+    "context": "Apartment residents in Delaware were awarded $1 million for health problems due to mold growth from unrepaired leaks.",
+    "answers": "[Cause] mold growth [Relation] cause [Effect] health problems",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7cfb651d"
+  },
+  {
+    "context": "The distribution of the damage caused by the earthquake in Valdivia in relation to the form of the terrane.",
+    "answers": "[Cause] the earthquake [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d02898f5"
+  },
+  {
+    "context": "Infectious conjunctivitis is the most common cause of pinkeye around the world.",
+    "answers": "[Cause] Infectious conjunctivitis [Relation] cause [Effect] pinkeye",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1c61492d"
+  },
+  {
+    "context": "The damage caused by the \" W32/Sircam\" computer virus is expanding in Japan.",
+    "answers": "[Cause] the \" W32/Sircam\" computer virus [Relation] cause [Effect] The damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7158981a"
+  },
+  {
+    "context": "The concerto comes from the pop of gas bubbles escaping the joints, snapping tendons and ligaments, and rickety arthritic joints.",
+    "answers": "[Cause] the pop [Relation] cause [Effect] The concerto",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6cbf726a"
+  },
+  {
+    "context": "The recent decline has been caused by the environmentally-induced collapse of fish catches from the Black Sea.",
+    "answers": "[Cause] the environmentally-induced collapse [Relation] cause [Effect] The recent decline",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "713b9c19"
+  },
+  {
+    "context": "Toxoplasmosis is caused by infection with Toxoplasma gondii, an obligate intracellular parasite.",
+    "answers": "[Cause] infection [Relation] cause [Effect] Toxoplasmosis",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "29bf3f36"
+  },
+  {
+    "context": "A person with an intrinsic motivation to run gains satisfaction from a very long running around their favourite course on a calm, sunny day.",
+    "answers": "[Cause] a very long running [Relation] cause [Effect] satisfaction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2596ab64"
+  },
+  {
+    "context": "Bacterial infections of the ear result in malodor, excessive exudation , and ulceration.",
+    "answers": "[Cause] Bacterial infections [Relation] cause [Effect] malodor",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "451bcccf"
+  },
+  {
+    "context": "The voltage swing obtainable across the load is greater than the output voltage swing obtainable from the amplifier alone, thus the efficiency of the amplifier system and power handling capacity of the system are improved.",
+    "answers": "[Cause] the amplifier [Relation] cause [Effect] the output voltage swing",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "66b17cc6"
+  },
+  {
+    "context": "The weight of the concrete on the soft materials caused a second ground collapse on the following Sunday night.",
+    "answers": "[Cause] The weight [Relation] cause [Effect] a second ground collapse",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9ca0a034"
+  },
+  {
+    "context": "The damage in Washington was so much less than the damage caused by the 1994 Northridge earthquake, despite that their magnitudes were so similar-- 6.8 vs. 6.7.",
+    "answers": "[Cause] the 1994 Northridge earthquake [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "69ab682c"
+  },
+  {
+    "context": "The chemical reaction in the water caused a bubbling affect on the surface.",
+    "answers": "[Cause] The chemical reaction [Relation] cause [Effect] a bubbling affect",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "34d33017"
+  },
+  {
+    "context": "I get tons of satisfaction and joy from watching the little fur ball become the hunter it was bred to be.",
+    "answers": "[Cause] watching the little fur ball [Relation] cause [Effect] satisfaction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a17f672a"
+  },
+  {
+    "context": "Immediately a soft glow appeared on her lovely face as the light was radiating from her soft winged friend.",
+    "answers": "[Cause] her soft winged friend [Relation] cause [Effect] the light",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f200e1d4"
+  },
+  {
+    "context": "The recovery is weak and fragile, and the economic and social damage caused by the crisis is long-lasting.",
+    "answers": "[Cause] the crisis [Relation] cause [Effect] the economic and social damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "07ea8adf"
+  },
+  {
+    "context": "All thirty of the patches sewn into the cloth in 1534 by the Poor Clare nuns to repair the devastation caused by the 1532 fire were removed.",
+    "answers": "[Cause] the 1532 fire [Relation] cause [Effect] the devastation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "eb918c6e"
+  },
+  {
+    "context": "Allaah decreed joy and sadness, because joy results in laughter and sadness leads to crying.",
+    "answers": "[Cause] joy [Relation] cause [Effect] laughter",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f5f81988"
+  },
+  {
+    "context": "This consensus paper describes the essential skills that clinicians need to help persons who are experiencing grief after the death of a loved one.",
+    "answers": "[Cause] the death [Relation] cause [Effect] grief",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "252f3e3c"
+  },
+  {
+    "context": "The dispute has resulted in major regional wars and two Palestinian Intifadas with tragedies on both sides.",
+    "answers": "[Cause] The dispute [Relation] cause [Effect] major regional wars",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "eec43ead"
+  },
+  {
+    "context": "Among the first to survey the devastation caused by the April earthquake, the team discusses what they observed and learned from the damaged buildings.",
+    "answers": "[Cause] the April earthquake [Relation] cause [Effect] the devastation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8cb9c80e"
+  },
+  {
+    "context": "This durable short sleeve crew neck tee shirt is made of preshrunk cotton to minimize shrinkage after washing.",
+    "answers": "[Cause] washing [Relation] cause [Effect] shrinkage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d6becaee"
+  },
+  {
+    "context": "Financial stress is one of the main causes of divorce.",
+    "answers": "[Cause] Financial stress [Relation] cause [Effect] divorce",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b4d00ded"
+  },
+  {
+    "context": "The criminals that caused the fire illegally entered our country.",
+    "answers": "[Cause] The criminals [Relation] cause [Effect] the fire",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "07e22e7e"
+  },
+  {
+    "context": "The inflammation is caused by the growth of unusual bacteria, which usually results from antibiotic use.",
+    "answers": "[Cause] unusual bacteria [Relation] cause [Effect] The inflammation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "26ca573d"
+  },
+  {
+    "context": "The earthquake was caused by the Anatolian plate and the Eurasian plate moving past each other.",
+    "answers": "[Cause] the Anatolian plate [Relation] cause [Effect] The earthquake",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "754752bf"
+  },
+  {
+    "context": "The cheering and screaming after the victory had hardly died down when Marilyn Kelly proclaimed \"Party at my house!\".",
+    "answers": "[Cause] the victory [Relation] cause [Effect] The cheering",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9eab2d41"
+  },
+  {
+    "context": "We began to reverse the damage to one of the greatest rivers in the state caused by the construction of a dam nearly 70 years ago.",
+    "answers": "[Cause] the construction [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e07f12e0"
+  },
+  {
+    "context": "Many problems have ensued from the new policy, most of them unforeseen and based on ethnic differences.",
+    "answers": "[Cause] the new policy [Relation] cause [Effect] Many problems",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b3ec8c5e"
+  },
+  {
+    "context": "Dehydration from fluid loss is the only major problem the virus causes, most often in the elderly.",
+    "answers": "[Cause] fluid loss [Relation] cause [Effect] Dehydration",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e06dec96"
+  },
+  {
+    "context": "Asthma causes swelling and narrowing of the airways.",
+    "answers": "[Cause] Asthma [Relation] cause [Effect] swelling",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "92a39948"
+  },
+  {
+    "context": "Discomfort from braces is similar to that of working out at the gym - the first few days you know you' done something different, but then the body adapts and the discomfort disappears.",
+    "answers": "[Cause] braces [Relation] cause [Effect] Discomfort",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "18784d0f"
+  },
+  {
+    "context": "The tongue has taste buds, but a cat's appetite comes from the smell of the food and doesn't come from the taste of it.",
+    "answers": "[Cause] the smell [Relation] cause [Effect] a cat's appetite",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2842caa2"
+  },
+  {
+    "context": "The march's goal is to raise awareness of the crisis caused by the Israeli blockade and bring much needed humanitarian relief.",
+    "answers": "[Cause] the Israeli blockade [Relation] cause [Effect] the crisis",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1acf99d1"
+  },
+  {
+    "context": "Amtrak expects a normal rush hour after a fatal accident near Baltimore caused delays along the Northeast corridor.",
+    "answers": "[Cause] a fatal accident [Relation] cause [Effect] delays",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b10dfc92"
+  },
+  {
+    "context": "The Titan heats the dermis to cause collagen contraction while ensuring preservation the epidermis through continuous cooling.",
+    "answers": "[Cause] continuous cooling [Relation] cause [Effect] preservation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e920fb5a"
+  },
+  {
+    "context": "The increase in customers, though, caused a strain on the company servers.",
+    "answers": "[Cause] The increase [Relation] cause [Effect] a strain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8c1c7dfd"
+  },
+  {
+    "context": "The decline in populations has been caused by the influx of industrial and resident waste water, sludge sedimentation, and land reclamation.",
+    "answers": "[Cause] the influx [Relation] cause [Effect] The decline",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e86f5876"
+  },
+  {
+    "context": "There is a rise in erratic behavior from substance abuse and frustration caused by long waits for hospital treatment.",
+    "answers": "[Cause] substance abuse [Relation] cause [Effect] erratic behavior",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d0af7ca2"
+  },
+  {
+    "context": "Merlin Lindeman  then pooled their expertise to show that the caterpillars caused the disease.",
+    "answers": "[Cause] the caterpillars [Relation] cause [Effect] the disease",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8cd734dc"
+  },
+  {
+    "context": "Cells damaged or killed by flu result in the production of interferon which is one of the most potent causes of fever.",
+    "answers": "[Cause] Cells damaged or killed [Relation] cause [Effect] the production",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9cc640d5"
+  },
+  {
+    "context": "The weekend snow storm caused cancellation of the Tornadoes' scheduled league game.",
+    "answers": "[Cause] The weekend snow storm [Relation] cause [Effect] cancellation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ff9fdbeb"
+  },
+  {
+    "context": "Instead, the success of the revolution is the reason for the celebration.",
+    "answers": "[Cause] the success [Relation] cause [Effect] the celebration",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d1b22ae1"
+  },
+  {
+    "context": "This smile, a true reflection of God's tenderness, is the source of an invincible hope.",
+    "answers": "[Cause] This smile [Relation] cause [Effect] an invincible hope",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f0829239"
+  },
+  {
+    "context": "The dust from the extinguishers set off the alarm.",
+    "answers": "[Cause] The dust [Relation] cause [Effect] the alarm",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "5da9fc38"
+  },
+  {
+    "context": "You counted almost thirty-three honorable punches and kicks thrown in this clip of little kid screaming after the terrible fight.",
+    "answers": "[Cause] the terrible fight [Relation] cause [Effect] little kid screaming",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "00583a53"
+  },
+  {
+    "context": "Smoke from wood fires in Tutbury Castle in Nottingham was considered unendurable by Eleanor of Aquitaine, wife of Henry II, causing her to move out in 1157.",
+    "answers": "[Cause] wood fires [Relation] cause [Effect] Smoke",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8ec6336a"
+  },
+  {
+    "context": "The birthmarks are caused by expansions  in tiny blood vessels called capillaries.",
+    "answers": "[Cause] expansions [Relation] cause [Effect] The birthmarks",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f06b9a38"
+  },
+  {
+    "context": "He has a tattoo on his right arm and scars from stitches on his right elbow.",
+    "answers": "[Cause] stitches [Relation] cause [Effect] scars",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c93e6cd1"
+  },
+  {
+    "context": "Birchwood and Stockton Heath were called to the scene after pyrotechnics used during one of the performances caused a fire on the main stage.",
+    "answers": "[Cause] pyrotechnics [Relation] cause [Effect] a fire",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9778906e"
+  },
+  {
+    "context": "The Queen has expressed her shock at the devastation caused by the flooding.",
+    "answers": "[Cause] the flooding [Relation] cause [Effect] the devastation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9cf6edc4"
+  },
+  {
+    "context": "The suffering caused by the embargo is sometimes reported here as well.",
+    "answers": "[Cause] the embargo [Relation] cause [Effect] The suffering",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e7a07123"
+  },
+  {
+    "context": "In this excellent fourth Sunny Randall PI tale , is shown how sadness leads to murder.",
+    "answers": "[Cause] sadness [Relation] cause [Effect] murder",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "51f04428"
+  },
+  {
+    "context": "These changes can be caused by the tumor itself, by increased pressure within the skull caused by the presence of the tumor.",
+    "answers": "[Cause] the tumor [Relation] cause [Effect] These changes",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "217c0b20"
+  },
+  {
+    "context": "Sixty five million years ago an asteroid caused the extinction of the dinosaurs.",
+    "answers": "[Cause] an asteroid [Relation] cause [Effect] the extinction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "63e9d0cf"
+  },
+  {
+    "context": "The fat and cholesterol cause heart disease, the animal protein causes cancer.",
+    "answers": "[Cause] The fat [Relation] cause [Effect] heart disease",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9192a79f"
+  },
+  {
+    "context": "The rescue teams found 17 of the 25 crew thrown into the sea when the tanker caught fire after the collision.",
+    "answers": "[Cause] the collision [Relation] cause [Effect] fire",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "5a17f765"
+  },
+  {
+    "context": "Timoshenko commented its laughter after the joke of Putin about Yushchenko and Of.",
+    "answers": "[Cause] the joke [Relation] cause [Effect] laughter",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "619d3856"
+  },
+  {
+    "context": "It is very natural and normal to feel grief and sorrow after the loss of a pet.",
+    "answers": "[Cause] the loss [Relation] cause [Effect] grief",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c815cc55"
+  },
+  {
+    "context": "In this paper, we propose a web-based system for prevention of the confidential information leakage caused by the person who is authorized to access.",
+    "answers": "[Cause] the person [Relation] cause [Effect] the confidential information leakage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "304494ad"
+  },
+  {
+    "context": "Famine following drought has hit the West African savannahs, where there have been other bad droughts, notably the great one of 1972-74.",
+    "answers": "[Cause] drought [Relation] cause [Effect] Famine",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "756eac31"
+  },
+  {
+    "context": "The former emission arose from the primary collisional excitation.",
+    "answers": "[Cause] the primary collisional excitation [Relation] cause [Effect] The former emission",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6d2912f3"
+  },
+  {
+    "context": "Wind and water cause erosion to change the shape of the earth.",
+    "answers": "[Cause] Wind [Relation] cause [Effect] erosion",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c4aa5142"
+  },
+  {
+    "context": "The severe recession triggered by the global crisis has bottomed out, thanks in part to a rebound in exports, although production remains the same.",
+    "answers": "[Cause] the global crisis [Relation] cause [Effect] The severe recession",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "0193a897"
+  },
+  {
+    "context": "It's not unlike an archeological dig through an attic, choking from laughter rather than dust, as familiar and forgotten memories are refreshed and taken for a satirical synaptic spin by a master humorist.",
+    "answers": "[Cause] laughter [Relation] cause [Effect] choking",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "28e6b193"
+  },
+  {
+    "context": "Earplugs relieve the discomfort from traveling with a cold allergy or sinus condition.",
+    "answers": "[Cause] traveling [Relation] cause [Effect] the discomfort",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "43bbd2f9"
+  },
+  {
+    "context": "The video then shows the damage caused by the aircraft as it hit the north tower, follows the disintegrating plane through the interior, and then shows the airplane metal, ignited fuel, dust and smoke exiting the building on the opposite side.",
+    "answers": "[Cause] the aircraft [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "34c65cf1"
+  },
+  {
+    "context": "Heavy thunderstorms caused cancellation of races later in the afternoon preventing the Masters Mens fours and Masters Womens and Womens eights from racing.",
+    "answers": "[Cause] Heavy thunderstorms [Relation] cause [Effect] cancellation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9ba09c91"
+  },
+  {
+    "context": "The explosion caused a crater on the ground and destroyed several stalls.",
+    "answers": "[Cause] The explosion [Relation] cause [Effect] a crater",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "02d44b6a"
+  },
+  {
+    "context": "The imbalance caused a torque on the moon that acted to synchronize its rotation with its orbit, so that one side is always facing the earth.",
+    "answers": "[Cause] The imbalance [Relation] cause [Effect] a torque",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "53d2f632"
+  },
+  {
+    "context": "This meeting was called in response to a request of Eastern labor papers, but happened to fall amid the excitement caused by the Pittsburgh riot.",
+    "answers": "[Cause] the Pittsburgh riot [Relation] cause [Effect] the excitement",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f6945b65"
+  },
+  {
+    "context": "The inflammation causes pain in the joint.",
+    "answers": "[Cause] The inflammation [Relation] cause [Effect] pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "74a3c410"
+  },
+  {
+    "context": "The slow suffocation of the cells swiftly cause unconsciousness and shock, soon followed by death.",
+    "answers": "[Cause] The slow suffocation [Relation] cause [Effect] unconsciousness",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e3ff9f9f"
+  },
+  {
+    "context": "Excluding the current outbreaks caused by the H5N1 virus, only 24 outbreaks of highly pathogenic avian influenza have been recorded worldwide since 1959.",
+    "answers": "[Cause] the H5N1 virus [Relation] cause [Effect] the current outbreaks",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1d6e2675"
+  },
+  {
+    "context": "The clock signal was generated from an external cavity semiconductor laser.",
+    "answers": "[Cause] an external cavity semiconductor laser [Relation] cause [Effect] The clock signal",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9571061f"
+  },
+  {
+    "context": "Sometimes the blockage comes from fear, as for a CEO who hates public speaking but must give frequent speeches.",
+    "answers": "[Cause] fear [Relation] cause [Effect] the blockage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "341edd96"
+  },
+  {
+    "context": "Some comments from readers highlight the frustration and inconvenience caused by the 3-pin system.",
+    "answers": "[Cause] the 3-pin system [Relation] cause [Effect] the frustration",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1954cfd1"
+  },
+  {
+    "context": "By far the greatest damage has been caused by the illicit use of the hallucinogens.",
+    "answers": "[Cause] the illicit use [Relation] cause [Effect] the greatest damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b3e84f81"
+  },
+  {
+    "context": "DOD/USAF/AFRCC initiated Federal SAR response activities for incidents that result in aeronautical distress.",
+    "answers": "[Cause] incidents [Relation] cause [Effect] aeronautical distress",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e64dface"
+  },
+  {
+    "context": "When these fuels are burned, they create air pollution that contributes to global warming and causes smog, acid rain and respiratory disease.",
+    "answers": "[Cause] air pollution [Relation] cause [Effect] global warming",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2753766b"
+  },
+  {
+    "context": "A mother carries her children inside a public school used as an evacuation center for victims of the floods caused by the continuous rains of Typhoon Ketsana, in the town of Tanay, Rizal east of Manila September 28, 2009.",
+    "answers": "[Cause] the continuous rains [Relation] cause [Effect] the floods",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "026b463a"
+  },
+  {
+    "context": "The jar from the fall had caused a subdural hematoma on the right front side of my brain that shows up in the CT.",
+    "answers": "[Cause] The jar [Relation] cause [Effect] a subdural hematoma",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "28045263"
+  },
+  {
+    "context": "The singer, who performed three of the nominated songs, also caused a commotion on the red carpet.",
+    "answers": "[Cause] The singer [Relation] cause [Effect] a commotion",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9b683a28"
+  },
+  {
+    "context": "Here are reside meningococcal bacilli in the vaccine and it is accessible to bolt the ache or become a carrier of the ache from the vaccine.",
+    "answers": "[Cause] the vaccine [Relation] cause [Effect] the ache",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "258806cc"
+  },
+  {
+    "context": "Contractions of the diaphragm are caused by stimulation of the vagus nerve either by the brain or by irritation anywhere along the length of the nerve.",
+    "answers": "[Cause] stimulation [Relation] cause [Effect] Contractions",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2595f5d7"
+  },
+  {
+    "context": "It's very rewarding and I get a great deal of enjoyment and satisfaction from mentoring.",
+    "answers": "[Cause] mentoring [Relation] cause [Effect] enjoyment",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "cacb6d8d"
+  },
+  {
+    "context": "The South China tigers are verging on the brink on extinction from hunting and deforestation, and these magestic animals are so close to being gone forever.",
+    "answers": "[Cause] hunting [Relation] cause [Effect] extinction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2ef7fd91"
+  },
+  {
+    "context": "World AIDS Day, observed December 1 each year, is dedicated to raising awareness of the AIDS pandemic caused by the spread of HIV infection.",
+    "answers": "[Cause] HIV infection [Relation] cause [Effect] the AIDS pandemic",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f90cb710"
+  },
+  {
+    "context": "The various forms of idealistic, materialistic and agnostic philosophies are subject to the tension caused by the indicated situation.",
+    "answers": "[Cause] the indicated situation [Relation] cause [Effect] the tension",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "dbbee2f9"
+  },
+  {
+    "context": "These old power plants produce pollution that causes smog, acid rain and global warming, and they generate radioactive wastes and other toxic pollutants.",
+    "answers": "[Cause] pollution [Relation] cause [Effect] smog",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "33450763"
+  },
+  {
+    "context": "Adam Smith's first measure of fame was gained from a series of public lectures on rhetoric and belles lettres delivered in Edinburgh from 1748 to 1751.",
+    "answers": "[Cause] public lectures [Relation] cause [Effect] Adam Smith's first measure",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2eabd2f7"
+  },
+  {
+    "context": "The fighting resulted in hundreds of deaths and in the deployment of peace keepers into East Timor.",
+    "answers": "[Cause] The fighting [Relation] cause [Effect] deaths",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c2faf78f"
+  },
+  {
+    "context": "Blinking is caused by the eyelids sliding down over the positively charged cornea, whereas saccade potentials are caused by changes in the orientation of the corneoretinal dipole.",
+    "answers": "[Cause] the eyelids [Relation] cause [Effect] Blinking",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "13ef32a0"
+  },
+  {
+    "context": "Hepatitis B is a potentially life-threatening liver infection caused by the hepatitis B virus.",
+    "answers": "[Cause] the hepatitis B virus [Relation] cause [Effect] a potentially life-threatening liver infection",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "fec4ec86"
+  },
+  {
+    "context": "The major product arose from an attack of aromatic compound.",
+    "answers": "[Cause] an attack [Relation] cause [Effect] The major product",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d8d48fd7"
+  },
+  {
+    "context": "The Germanic migrations of the fifth century were triggered by the destruction of the Gothic kingdoms by the Huns in 372-375.",
+    "answers": "[Cause] the destruction [Relation] cause [Effect] The Germanic migrations",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6bfdc626"
+  },
+  {
+    "context": "The lymphomas are caused by neoplastic proliferation of cells in the lymphoid system.",
+    "answers": "[Cause] neoplastic proliferation [Relation] cause [Effect] The lymphomas",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2d40e9ca"
+  },
+  {
+    "context": "The analysis device instigates the termination of the connection.",
+    "answers": "[Cause] The analysis device [Relation] cause [Effect] the termination",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "53d3895b"
+  },
+  {
+    "context": "In addition to the Sudanese rebels, the bombing resulted in the deaths of several Chadian civilians and livestock.",
+    "answers": "[Cause] the bombing [Relation] cause [Effect] the deaths",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "13229a12"
+  },
+  {
+    "context": "Morton's neuroma is the most common cause of localized pain in the third interspace and these diagnostic tests produce good indications of the condition.",
+    "answers": "[Cause] Morton's neuroma [Relation] cause [Effect] localized pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "10c70cd7"
+  },
+  {
+    "context": "The continuous rains had caused the overflow of Sulangaling River, a creek of the Muara Batang.",
+    "answers": "[Cause] The continuous rains [Relation] cause [Effect] the overflow",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6c0ac343"
+  },
+  {
+    "context": "The weekend snowstorm caused delays that had some passengers still stuck in Washington, DC on Monday night.",
+    "answers": "[Cause] The weekend snowstorm [Relation] cause [Effect] delays",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "23b321b3"
+  },
+  {
+    "context": "The byelection was caused by the resignation of Boris Johnson following his election as mayor of London in May.",
+    "answers": "[Cause] the resignation [Relation] cause [Effect] The byelection",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "74115230"
+  },
+  {
+    "context": "Bacteria and comedonal debris cause acne pimples or pustules .",
+    "answers": "[Cause] Bacteria [Relation] cause [Effect] acne pimples",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ab109418"
+  },
+  {
+    "context": "Bread shortages and mounting poverty cause riots in nearby Paris.",
+    "answers": "[Cause] Bread shortages [Relation] cause [Effect] riots",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "bcf9b45c"
+  },
+  {
+    "context": "The man cannot be too old - in his middle thirties - but his face exhibits more wrinkles from smiling than I've seen upon the mug of the happiest of grandparents.",
+    "answers": "[Cause] smiling [Relation] cause [Effect] more wrinkles",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "fe5c2bb4"
+  },
+  {
+    "context": "The tsunami resulted in significant property damage but only two fatalities in RS.",
+    "answers": "[Cause] The tsunami [Relation] cause [Effect] significant property damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ed9f62da"
+  },
+  {
+    "context": "Dr. Marshall is the discoverer of Helicobacter , the germ that causes peptic ulcer.",
+    "answers": "[Cause] the germ [Relation] cause [Effect] peptic ulcer",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "77f44cf5"
+  },
+  {
+    "context": "Higher doses of cocaine cause convulsions, severe maternal weight loss and increased maternal mortality.",
+    "answers": "[Cause] cocaine [Relation] cause [Effect] convulsions",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a8a52a91"
+  },
+  {
+    "context": "The continuing Nigerian outbreak is the biggest ever caused by the vaccine.",
+    "answers": "[Cause] the vaccine [Relation] cause [Effect] The continuing Nigerian outbreak",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "166986bd"
+  },
+  {
+    "context": "We examined mood alterations through physical activity and other interventions.",
+    "answers": "[Cause] physical activity [Relation] cause [Effect] mood alterations",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "161638a8"
+  },
+  {
+    "context": "The tides caused by the sun follow the exact same methods as those by the moon.",
+    "answers": "[Cause] the sun [Relation] cause [Effect] The tides",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "43c54906"
+  },
+  {
+    "context": "Continuous improvement starts with measuring process performance, and instigating a robust process for reviewing further changes logically and quickly.",
+    "answers": "[Cause] measuring process performance [Relation] cause [Effect] Continuous improvement",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "aac476c5"
+  },
+  {
+    "context": "Scientific progress comes from breakthroughs and breakthroughs by their very nature are unpredictable and surprising in their impact.",
+    "answers": "[Cause] breakthroughs [Relation] cause [Effect] Scientific progress",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b2ab83c2"
+  },
+  {
+    "context": "The complication arose from the light irradiation.",
+    "answers": "[Cause] the light irradiation [Relation] cause [Effect] The complication",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "edee1180"
+  },
+  {
+    "context": "Diabetes mellitus is one of the leading causes of irreversible blindness worldwide, and, in the United States.",
+    "answers": "[Cause] Diabetes mellitus [Relation] cause [Effect] irreversible blindness",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c82e3d17"
+  },
+  {
+    "context": "A method for computing the deformation of the crust caused by the filling of large lakes.",
+    "answers": "[Cause] the filling [Relation] cause [Effect] the deformation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1ae58a96"
+  },
+  {
+    "context": "The tides are caused by the gravitational force of the Moon.",
+    "answers": "[Cause] gravitational force [Relation] cause [Effect] The tides",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "08c23718"
+  },
+  {
+    "context": "The greatest amazement was caused by the floats.",
+    "answers": "[Cause] the floats [Relation] cause [Effect] The greatest amazement",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "0cad8d6d"
+  },
+  {
+    "context": "It's hell in the hospitals where the amputees's screaming after the lapse of morphine is heard all the time.",
+    "answers": "[Cause] the lapse [Relation] cause [Effect] the amputees's screaming",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d135ac95"
+  },
+  {
+    "context": "Some people took this as an indication that the increase was caused by the MMR vaccine.",
+    "answers": "[Cause] the MMR vaccine [Relation] cause [Effect] the increase",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a30ed982"
+  },
+  {
+    "context": "The constant polarization voltage between the two electrodes instigates the electrochemical reaction of the chlorine compounds on the working electrode.",
+    "answers": "[Cause] The constant polarization voltage [Relation] cause [Effect] the electrochemical reaction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6684fd6f"
+  },
+  {
+    "context": "I derive a tremendous amount of joy from teaching students in the research laboratory.",
+    "answers": "[Cause] teaching students [Relation] cause [Effect] joy",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "da4b0c15"
+  },
+  {
+    "context": "He has fear from darkness, ghosts, robbers, being alone, of thunder, in the crowd, of death, of disease, of evil, that something may happen.",
+    "answers": "[Cause] darkness [Relation] cause [Effect] fear",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "bc5582be"
+  },
+  {
+    "context": "The pain from an ulcer is usually more severe than pain from indigestion, often gnawing in nature, it sometimes goes through to the back.",
+    "answers": "[Cause] an ulcer [Relation] cause [Effect] The pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "02c7bdda"
+  },
+  {
+    "context": "My grandmother is beautiful too but she has a lot of wrinkles from the sun.",
+    "answers": "[Cause] the sun [Relation] cause [Effect] wrinkles",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "83703a95"
+  },
+  {
+    "context": "92% of the CO2 emissions are caused by the lorries, but this is not fair so a different distribution method is needed.",
+    "answers": "[Cause] the lorries [Relation] cause [Effect] the CO2 emissions",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "87e0e946"
+  },
+  {
+    "context": "He had chest pains and headaches from mold in the bedrooms.",
+    "answers": "[Cause] mold [Relation] cause [Effect] chest pains",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "4ea6581f"
+  },
+  {
+    "context": "The court found proof that the fatal fire was caused by the dryer.",
+    "answers": "[Cause] the dryer [Relation] cause [Effect] the fatal fire",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6a79ad97"
+  },
+  {
+    "context": "Since the bar sold alcohol to a person that was already obviously intoxicated, it became liable for the subsequent harm that was caused by the drunk driver.",
+    "answers": "[Cause] the drunk driver [Relation] cause [Effect] the subsequent harm",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3729afa4"
+  },
+  {
+    "context": "In July he was sent north to quell a rebellion instigated by the discontented people of Warwick.",
+    "answers": "[Cause] the discontented people [Relation] cause [Effect] a rebellion",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1f66bccf"
+  },
+  {
+    "context": "It has helped to revive a city whose primary natural resource -- its charm -- is constantly threatened with extinction from overdevelopment.",
+    "answers": "[Cause] overdevelopment [Relation] cause [Effect] extinction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1e10b24b"
+  },
+  {
+    "context": "The fire inside WTC was caused by exploding fuel.",
+    "answers": "[Cause] exploding fuel [Relation] cause [Effect] The fire",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "aec32bb9"
+  },
+  {
+    "context": "Calluses are caused by improperly fitting shoes or by a skin abnormality.",
+    "answers": "[Cause] improperly fitting shoes [Relation] cause [Effect] Calluses",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "858460fc"
+  },
+  {
+    "context": "The injury or death was caused by the intoxication and the employee shall be barred from receiving workers' compensation.",
+    "answers": "[Cause] the intoxication [Relation] cause [Effect] The injury",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "30edf6e1"
+  },
+  {
+    "context": "Electrolysis of the resulting mixture caused the reduction of the aluminum ions in the Al2O3.",
+    "answers": "[Cause] Electrolysis [Relation] cause [Effect] the reduction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2d7ce56c"
+  },
+  {
+    "context": "Currently, there is no known cure for asbestos cancer but several mesothelioma treatment regimens have proven to be successful in helping the patient avoid pain and discomfort caused by the disease.",
+    "answers": "[Cause] the disease [Relation] cause [Effect] pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d2457a73"
+  },
+  {
+    "context": "The spring molt produces mottled brown feathers, making the female almost invisible as she sits on her nest.",
+    "answers": "[Cause] The spring molt [Relation] cause [Effect] mottled brown feathers",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "65051a0e"
+  },
+  {
+    "context": "On the other hand, the higher the satisfaction from the purchase, the greater the benefit of word-of-mouth referrals and repeat purchasing.",
+    "answers": "[Cause] the purchase [Relation] cause [Effect] the satisfaction",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a385f378"
+  },
+  {
+    "context": "It spilled more than 53000 gallons of crude oil into the surrounding marshes one of the bigger spills caused by the hurricane.",
+    "answers": "[Cause] the hurricane [Relation] cause [Effect] the bigger spills",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "5200cef0"
+  },
+  {
+    "context": "The product emits radiation.",
+    "answers": "[Cause] The product [Relation] cause [Effect] radiation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "528d0365"
+  },
+  {
+    "context": "His death during one of the Portuguese raids caused the abandonment of the settlement.",
+    "answers": "[Cause] His death [Relation] cause [Effect] the abandonment",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ad4cd7ee"
+  },
+  {
+    "context": "The neutrons were produced by bombarding a tritium target with deuterium.",
+    "answers": "[Cause] bombarding [Relation] cause [Effect] The neutrons",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9ce863f4"
+  },
+  {
+    "context": "The storm ended up causing about a fraction of the damage caused by the Chesapeake Bay storm.",
+    "answers": "[Cause] the Chesapeake Bay storm [Relation] cause [Effect] the damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a7d2a05c"
+  },
+  {
+    "context": "My view of how the brain works is rooted in an evolutionary perspective that moves from the fact that our mental life reflects the actions of many.",
+    "answers": "[Cause] an evolutionary perspective [Relation] cause [Effect] My view",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "bc1b9b11"
+  },
+  {
+    "context": "Some have argued that the money the pirates demand is very little compared to the devastation that has been caused by the toxic waste, which includes nuclear waste.",
+    "answers": "[Cause] the toxic waste [Relation] cause [Effect] the devastation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "bc2ba3cb"
+  },
+  {
+    "context": "The consequences of the injuries caused by the bike-accident in February, fractures in the area of head and neck, unfortunately have turned out to be still too severe.",
+    "answers": "[Cause] the bike-accident [Relation] cause [Effect] the injuries",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "03a60b25"
+  },
+  {
+    "context": "Dalindyebo R900-million and the tribe a further R80-billion in compensation for the humiliation caused by the monarch's criminal trial.",
+    "answers": "[Cause] the monarch's criminal trial [Relation] cause [Effect] the humiliation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c869ebb2"
+  },
+  {
+    "context": "Old scars from stitches that were successfully put in but ripped out by the individual are also common.",
+    "answers": "[Cause] stitches [Relation] cause [Effect] Old scars",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ff50468b"
+  },
+  {
+    "context": "He derives great joy and happiness from cycling.",
+    "answers": "[Cause] cycling [Relation] cause [Effect] great joy",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a1313b24"
+  },
+  {
+    "context": "Anthony finds inspiration in a beautiful, enigmatic older woman who teaches him to follow his heart and find happiness through swing dancing.",
+    "answers": "[Cause] swing dancing [Relation] cause [Effect] happiness",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9611d069"
+  },
+  {
+    "context": "His highly original and topical act reaches from the top of the corporate ladder into blokes' sheds, leaving his audiences aching from laughter.",
+    "answers": "[Cause] laughter [Relation] cause [Effect] aching",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "4c3b08b6"
+  },
+  {
+    "context": "Until now, no paper has been presented on predicting the interior noise caused by a powertrain on the basis of hybrid TPA with a real vehicle.",
+    "answers": "[Cause] a powertrain [Relation] cause [Effect] the interior noise",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c2ec41c3"
+  },
+  {
+    "context": "The charge is the source of an electric field, which carries energy-the electrostatic self-energy.",
+    "answers": "[Cause] The charge [Relation] cause [Effect] an electric field",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "8b21dbfc"
+  },
+  {
+    "context": "The stong earthquake caused a blackout on the sound stage and short-circuited some of the neon-tubed violins.",
+    "answers": "[Cause] The stong earthquake [Relation] cause [Effect] a blackout",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a86d6c6d"
+  },
+  {
+    "context": "The current crisis was caused by the housing bubble, and the primary cause of the housing bubble was the Federal Reserve keeping interest rates at 1 percent.",
+    "answers": "[Cause] the housing bubble [Relation] cause [Effect] The current crisis",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7f09acca"
+  },
+  {
+    "context": "Since the PN signal is generated by an algorithm, knowledge of the algorithm reveals the entire sequence.",
+    "answers": "[Cause] an algorithm [Relation] cause [Effect] the PN signal",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "eba349b6"
+  },
+  {
+    "context": "Scientists discovered that these drugs were related to heart valve disease.",
+    "answers": "[Cause] these drugs [Relation] cause [Effect] heart valve disease",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "46d7d45c"
+  },
+  {
+    "context": "It was the destruction of the gold standard by the government that caused the unprecedented collapse in the world economy.",
+    "answers": "[Cause] the destruction [Relation] cause [Effect] the unprecedented collapse",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "eaacb8cf"
+  },
+  {
+    "context": "The water pushed to the coast resulted in tides as much as three feet above normal, with waves of 5-10 feet atop these tides.",
+    "answers": "[Cause] The water [Relation] cause [Effect] tides",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9fa50f54"
+  },
+  {
+    "context": "Her unexpected elimination caused a riot on the Internet, and one blog site  referred to her elimination episode as the one where the show lost all credibility.",
+    "answers": "[Cause] Her unexpected elimination [Relation] cause [Effect] a riot",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7abab0a1"
+  },
+  {
+    "context": "Much of the difference in the total damage caused by the Nisqually and the Northridge earthquakes can be attributed to the Nisqually earthquake's location.",
+    "answers": "[Cause] the Nisqually and the Northridge earthquakes [Relation] cause [Effect] the total damage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9437a9ab"
+  },
+  {
+    "context": "Josie Cormier, succumbed to peer pressure and now hangs out with the popular crowd that often instigates the harassment.",
+    "answers": "[Cause] the popular crowd [Relation] cause [Effect] the harassment",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c862f69a"
+  },
+  {
+    "context": "Canine flea infestation is caused by fleas, which are small, wingless blood-sucking insects.",
+    "answers": "[Cause] fleas [Relation] cause [Effect] Canine flea infestation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7c2a3403"
+  },
+  {
+    "context": "Scientists have revealed how environmental irritants such as air pollution and cigarette smoke which cause coughing in people.",
+    "answers": "[Cause] air pollution [Relation] cause [Effect] coughing",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "7284ed41"
+  },
+  {
+    "context": "Water damage from roof leaks, plumbing leaks or flooding lead to the growth of molds.",
+    "answers": "[Cause] Water damage [Relation] cause [Effect] molds",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1e24a382"
+  },
+  {
+    "context": "The increased spending caused a strain on the state treasury as the Sultan was spending increasing amounts of time in the harem rather than leading the people.",
+    "answers": "[Cause] The increased spending [Relation] cause [Effect] a strain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b6d303d2"
+  },
+  {
+    "context": "The scientific, yet understandable reasons of why the L*Bo Aid is so effective in eliminating and preventing elbow pain due to epicondylitis commonly referred to as \"Tennis Elbow\" and tendinitis.",
+    "answers": "[Cause] epicondylitis [Relation] cause [Effect] elbow pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3c8b9149"
+  },
+  {
+    "context": "We already know ignorance, heat, boredom, greed and poverty cause violence even in the U.S.",
+    "answers": "[Cause] ignorance [Relation] cause [Effect] violence",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "c20cef2f"
+  },
+  {
+    "context": "Of the hundreds of strains of avian influenza A viruses, only four have caused human infections: H5N1, H7N3, H7N7, and H9N2.",
+    "answers": "[Cause] avian influenza A viruses [Relation] cause [Effect] human infections",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a1229016"
+  },
+  {
+    "context": "I derive tremendous pleasure and fulfillment from teaching, particularly when I am able to help students understand a previously foreign concept or idea, aid them in seeing a familiar object or event from a new and unusual perspective, guide them with projects they are working on, or encourage the interests they have.",
+    "answers": "[Cause] teaching [Relation] cause [Effect] tremendous pleasure",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "05acd896"
+  },
+  {
+    "context": "The error was caused by the illegal embedded code tags.",
+    "answers": "[Cause] the illegal embedded code tags [Relation] cause [Effect] The error",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "08ef4fec"
+  },
+  {
+    "context": "The patient experiences displaced emotional and financial deprivation as well as anger after the divorce.",
+    "answers": "[Cause] divorce [Relation] cause [Effect] displaced emotional and financial deprivation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "304eb60e"
+  },
+  {
+    "context": "Frustrations, threats, and conflicts cause stress.",
+    "answers": "[Cause] Frustrations [Relation] cause [Effect] stress",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e7e82625"
+  },
+  {
+    "context": "Shrinkage from washing has always been considered a serious problem for cotton knitted fabrics.",
+    "answers": "[Cause] washing [Relation] cause [Effect] Shrinkage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ee72b8a3"
+  },
+  {
+    "context": "Job dissatisfaction is one of the main causes of stress and stress is one of the main causes of illness.",
+    "answers": "[Cause] Job dissatisfaction [Relation] cause [Effect] stress",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ee9ebf1c"
+  },
+  {
+    "context": "The tsunami was generated by an undersea landslide, which was triggered by the earthquake.",
+    "answers": "[Cause] an undersea landslide [Relation] cause [Effect] The tsunami",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ce737999"
+  },
+  {
+    "context": "In reality, however, the drama has been caused by the erupting ash and smoke colliding with a lightning storm.",
+    "answers": "[Cause] the erupting ash and smoke [Relation] cause [Effect] the drama",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "524d3990"
+  },
+  {
+    "context": "The crash has been caused by a meteor.",
+    "answers": "[Cause] a meteor [Relation] cause [Effect] The crash",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "33b5b99c"
+  },
+  {
+    "context": "In the last couple of years I have been working with my fear from darkness.",
+    "answers": "[Cause] darkness [Relation] cause [Effect] my fear",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "4e72ac8b"
+  },
+  {
+    "context": "I am currently taking a medication which causes tingling in my hands and feet, but I also have vitamin d deficiency r/t hyperparathyroidism and my calcium is up and down.",
+    "answers": "[Cause] a medication [Relation] cause [Effect] tingling",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2a416df4"
+  },
+  {
+    "context": "A third of the injuries are caused by illegally obtained fireworks, and burns account for half the injuries.",
+    "answers": "[Cause] illegally obtained fireworks [Relation] cause [Effect] the injuries",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3d3141f3"
+  },
+  {
+    "context": "The fact that you actually caused an accident that resulted in injury or death gives them the justification they need to prosecute you to the fullest extent of the law, and seek the toughest penalties possible.",
+    "answers": "[Cause] you [Relation] cause [Effect] an accident",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "023ea13b"
+  },
+  {
+    "context": "Acne is caused by clogging of sebaceous  glands on the skin.",
+    "answers": "[Cause] clogging [Relation] cause [Effect] Acne",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "fd2ab08c"
+  },
+  {
+    "context": "Former Safety-Service Director Rex Katterheinrich estimated the city collecting $2.16 million in 2009, who took into account for the economic slowdown caused by the national recession.",
+    "answers": "[Cause] the national recession [Relation] cause [Effect] the economic slowdown",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f321966c"
+  },
+  {
+    "context": "The Obama administration supports ending the use of antibiotics for growth and feed efficiency in food animals.",
+    "answers": "[Cause] antibiotics [Relation] cause [Effect] growth",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3f28c699"
+  },
+  {
+    "context": "The greatest impact of the tsunami was generally in an east-west direction, so the havoc caused by the tsunami along the southwestern shores of Sri Lanka was not as severe as along the eastern coast.",
+    "answers": "[Cause] the tsunami [Relation] cause [Effect] the havoc",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b7cf1a3e"
+  },
+  {
+    "context": "Viral gastroenteritis is a highly contagious infection of the intestines caused by one of several viruses.",
+    "answers": "[Cause] several viruses [Relation] cause [Effect] Viral gastroenteritis",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ab230252"
+  },
+  {
+    "context": "Every schoolchild is taught that the monsoons are caused by the change in wind patterns when a large body of warm air rises.",
+    "answers": "[Cause] the change [Relation] cause [Effect] the monsoons",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f9a8ccc3"
+  },
+  {
+    "context": "The outbreak was caused by the live polio virus that is used in vaccines given orally the preferred method in developing countries because it is cheaper and doesn't require medical training to dispense.",
+    "answers": "[Cause] the live polio virus [Relation] cause [Effect] The outbreak",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3f44d746"
+  },
+  {
+    "context": "The Lancet study already demonstrated that, as of July 2006, the deaths caused by the U.S. invasion of Iraq rivaled the death toll of the 1994 Rwandan genocide.",
+    "answers": "[Cause] the U.S. invasion [Relation] cause [Effect] the deaths",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "50295d10"
+  },
+  {
+    "context": "She was looking beautiful in the dim light that emanated from my broken table-lamp.",
+    "answers": "[Cause] my broken table-lamp [Relation] cause [Effect] the dim light",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9095623d"
+  },
+  {
+    "context": "The current view is that the chronic inflammation in the distal part of the stomach caused by Helicobacter pylori infection results in an increased acid production from the non-infected upper corpus region of the stomach.",
+    "answers": "[Cause] the chronic inflammation [Relation] cause [Effect] an increased acid production",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f569b096"
+  },
+  {
+    "context": "A cigarette set off a smoke alarm.",
+    "answers": "[Cause] A cigarette [Relation] cause [Effect] a smoke alarm",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "446f119a"
+  },
+  {
+    "context": "Accident causes delays on BW Parkway.",
+    "answers": "[Cause] Accident [Relation] cause [Effect] delays",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a58758bc"
+  },
+  {
+    "context": "The political unity of the Iroquois was the source of their power, but it was by no means perfect.",
+    "answers": "[Cause] The political unity [Relation] cause [Effect] their power",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "116c7a34"
+  },
+  {
+    "context": "The exhibition The Art of the Motorcycle caused a revolution on the museum scene with its presentation of the motorcycle as a metaphor of the 20th century.",
+    "answers": "[Cause] The exhibition [Relation] cause [Effect] a revolution",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "df88d3ee"
+  },
+  {
+    "context": "The person providing the alibi is the culprit and would be providing a fabricated alibi.",
+    "answers": "[Cause] The person [Relation] cause [Effect] the alibi",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "a318c6ec"
+  },
+  {
+    "context": "Cardiovascular disease is one of the leading causes of morbidity and mortality in the UK, as well as in the developed and the developing world.",
+    "answers": "[Cause] Cardiovascular disease [Relation] cause [Effect] morbidity",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d003ae82"
+  },
+  {
+    "context": "A magnetic bracelet helps the pain from stroke in your arm.",
+    "answers": "[Cause] stroke [Relation] cause [Effect] the pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "219b2f9b"
+  },
+  {
+    "context": "Poverty is caused by overpopulation.",
+    "answers": "[Cause] overpopulation [Relation] cause [Effect] Poverty",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "db94541e"
+  },
+  {
+    "context": "The deaths of Israelis caused by terror are permanent and irreversible whereas the hardships faced by the Palestinians are temporary and reversible.",
+    "answers": "[Cause] terror [Relation] cause [Effect] The deaths",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3aad0c28"
+  },
+  {
+    "context": "A jack-knifed lorry caused delays on the A27 eastbound between Havant, Hampshire, and Chichester, West Sussex.",
+    "answers": "[Cause] A jack-knifed lorry [Relation] cause [Effect] delays",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d093b56c"
+  },
+  {
+    "context": "In a poetic twist, the tsunami triggered by the rock band forced many American jazz and blues singers to seek work in the United Kingdom, which is where Anderson found a receptive audience in 1965.",
+    "answers": "[Cause] the rock band [Relation] cause [Effect] the tsunami",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d481e869"
+  },
+  {
+    "context": "On both of my systems, the reboot produced the ominous message 'Missing operating system'.",
+    "answers": "[Cause] the reboot [Relation] cause [Effect] the ominous message",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "729983a2"
+  },
+  {
+    "context": "The bombing produced the worst carnage since a Nov. 23 attack in the Shi'ite slum of Sadr City that killed more than 200 people.",
+    "answers": "[Cause] The bombing [Relation] cause [Effect] the worst carnage",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "dc50bdcc"
+  },
+  {
+    "context": "It's common to get a slight fever from immunizations, which can make them uncomfortable.",
+    "answers": "[Cause] immunizations [Relation] cause [Effect] a slight fever",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "ffa951d6"
+  },
+  {
+    "context": "Acne is caused by hormonal imbalance within the body, but there are many other contributing factors to acne outbreaks.",
+    "answers": "[Cause] hormonal imbalance [Relation] cause [Effect] Acne",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d9a06d4a"
+  },
+  {
+    "context": "The conclusion of the investigation was that the loss was caused by a failure in a cell wall, resulting in a serious crack and a leakage that the pumps were not able to cope with.",
+    "answers": "[Cause] the loss [Relation] cause [Effect] a serious crack",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9336a106"
+  },
+  {
+    "context": "These tests establish baseline information on employees and help insure that they are appropriately matched to the physical demands of their jobs.",
+    "answers": "[Cause] These tests [Relation] cause [Effect] baseline information",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e7631714"
+  },
+  {
+    "context": "The electron beam is generated by an explosive emission cathode.",
+    "answers": "[Cause] an explosive emission cathode [Relation] cause [Effect] The electron beam",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "9641e06d"
+  },
+  {
+    "context": "Inhalation of excessive concentrations of vapor, fumes, and/or dust produces irritation of the upper respiratory trad.",
+    "answers": "[Cause] Inhalation [Relation] cause [Effect] irritation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "d07594a7"
+  },
+  {
+    "context": "Preeclampsia is still one of the leading causes of maternal mortality.",
+    "answers": "[Cause] Preeclampsia [Relation] cause [Effect] maternal mortality",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "01f32964"
+  },
+  {
+    "context": "I get severe headaches and dizziness from colas and drinks with nutrasweet  and splenda .",
+    "answers": "[Cause] colas [Relation] cause [Effect] severe headaches",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "cc969dba"
+  },
+  {
+    "context": "The influx caused a further drain on the country's already scanty resources.",
+    "answers": "[Cause] The influx [Relation] cause [Effect] a further drain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "2834685b"
+  },
+  {
+    "context": "A good neck support pillow can be used while you are sleeping to remedy the neck pain which has been caused by the stresses and strains of your daily routine.",
+    "answers": "[Cause] the stresses [Relation] cause [Effect] the neck pain",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "41d7baba"
+  },
+  {
+    "context": "The evacuation after the Chernobyl accident was poorly planned and chaotic.",
+    "answers": "[Cause] the Chernobyl accident [Relation] cause [Effect] The evacuation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "f79963f0"
+  },
+  {
+    "context": "Soya farming is one of the main causes of tropical deforestation, which currently produces a fifth of global climate change.",
+    "answers": "[Cause] Soya farming [Relation] cause [Effect] tropical deforestation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "6dfeef8f"
+  },
+  {
+    "context": "It gets a little bit \"chicken first or egg first\" on examination but the primary truth is that the attacks are caused by the fear of the attacks themselve.",
+    "answers": "[Cause] the fear [Relation] cause [Effect] the attacks",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b605d92c"
+  },
+  {
+    "context": "The act of repeated hand washing is the compulsive behavior performed in an attempt to remove the anxiety caused by the obsessive thought.",
+    "answers": "[Cause] the obsessive thought [Relation] cause [Effect] the anxiety",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "e537540c"
+  },
+  {
+    "context": "The burst has been caused by water hammer pressure.",
+    "answers": "[Cause] water hammer pressure [Relation] cause [Effect] The burst",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "98b14838"
+  },
+  {
+    "context": "Cobalt metal fume and dust cause irritation of the nose and throat.",
+    "answers": "[Cause] Cobalt metal fume and dust [Relation] cause [Effect] irritation",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "3e15e5bf"
+  },
+  {
+    "context": "The abdominal distention caused by the worms was slightly asymmetrical when compared with the normal fright-induced swelling.",
+    "answers": "[Cause] the worms [Relation] cause [Effect] The abdominal distention",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "1e03bff2"
+  },
+  {
+    "context": "The scintillator material produces visible light when transversed by the particle's radiated energy.",
+    "answers": "[Cause] The scintillator material [Relation] cause [Effect] visible light",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "b81f5918"
+  },
+  {
+    "context": "The conflict is rooted in an ongoing refusal by the Palestinians and the Arab world to recognize the right of the Jewish people.",
+    "answers": "[Cause] an ongoing refusal [Relation] cause [Effect] The conflict",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "920f87a0"
+  },
+  {
+    "context": "The weather resulted in several deaths and hundreds of accidents.",
+    "answers": "[Cause] The weather [Relation] cause [Effect] several deaths",
+    "question": "What are the events?",
+    "question_type": "cause",
+    "id": "205a4171"
+  }
+]
