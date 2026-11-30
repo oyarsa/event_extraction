@@ -218,3 +218,6 @@ Sessionx.vim
 # pip-tools generated requirements.txt file is platform-specific
 /requirements.txt
 tmp/
+
+# Chapter 3 re-run handover notes, drafts and scheduler state: kept local, not published.
+reruns/ch3/
